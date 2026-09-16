@@ -26,8 +26,9 @@ export class NavComponent implements AfterViewInit {
   protected readonly stuck = signal(false);
   protected readonly progress = signal(0);
 
-  /** desktop: the brand mark is the way home, so it isn't repeated */
+  /** desktop: every page as a pill, the active one filled */
   protected readonly links = [
+    { path: '/', label: 'Home' },
     { path: '/work', label: 'Work' },
     { path: '/about', label: 'About' },
     { path: '/contact', label: 'Contact' },
@@ -37,7 +38,11 @@ export class NavComponent implements AfterViewInit {
   protected readonly tabs = [
     { path: '/', label: 'Home', icon: 'M3 10.5 12 3l9 7.5M5 9.5V20h5v-6h4v6h5V9.5' },
     { path: '/work', label: 'Work', icon: 'M3 8h18v11H3zM8 8V5h8v3M3 13h18' },
-    { path: '/about', label: 'About', icon: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5' },
+    {
+      path: '/about',
+      label: 'About',
+      icon: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5',
+    },
     { path: '/contact', label: 'Contact', icon: 'M3 5h18v14H3zM3 6l9 7 9-7' },
   ];
 

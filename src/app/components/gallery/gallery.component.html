@@ -2,7 +2,7 @@
   <!-- main view -->
   <button
     type="button"
-    class="view block w-full overflow-hidden rounded-md border border-line-strong bg-bg-alt"
+    class="view block w-full overflow-hidden rounded-2xl border border-line bg-surface"
     [class.cursor-zoom-in]="!compact()"
     [class.cursor-default]="compact()"
     [attr.aria-label]="compact() ? null : 'Open ' + name() + ' screenshots full size'"
@@ -34,12 +34,16 @@
 
   <!-- thumbnails -->
   @if (hasMany()) {
-    <div class="mt-3 flex flex-wrap gap-2" role="tablist" [attr.aria-label]="name() + ' screenshots'">
+    <div
+      class="mt-3 flex flex-wrap gap-2"
+      role="tablist"
+      [attr.aria-label]="name() + ' screenshots'"
+    >
       @for (shot of shots(); track shot.src; let i = $index) {
         <button
           type="button"
           role="tab"
-          class="thumb h-14 w-20 shrink-0 overflow-hidden rounded-[3px] border-2 bg-bg-alt"
+          class="thumb h-14 w-20 shrink-0 overflow-hidden rounded-xl border-2 bg-surface"
           [class.border-navy]="active() === i"
           [class.border-line]="active() !== i"
           [attr.aria-selected]="active() === i"
@@ -47,7 +51,9 @@
           (click)="select(i)"
         >
           @if (isMissing(i)) {
-            <span class="flex h-full w-full items-center justify-center bg-bg-alt font-mono text-[0.6rem] text-ink-3">
+            <span
+              class="flex h-full w-full items-center justify-center bg-bg-alt font-mono text-[0.6rem] text-ink-3"
+            >
               {{ i + 1 }}
             </span>
           } @else {
@@ -106,13 +112,17 @@
           class="nav-btn left-3"
           aria-label="Previous screenshot"
           (click)="step(-1)"
-        >‹</button>
+        >
+          ‹
+        </button>
         <button
           type="button"
           class="nav-btn right-3"
           aria-label="Next screenshot"
           (click)="step(1)"
-        >›</button>
+        >
+          ›
+        </button>
       }
     </div>
 
@@ -125,7 +135,13 @@
 <!-- placeholder used until a real file exists at the shot's path -->
 <ng-template #placeholder>
   <div class="relative">
-    <svg viewBox="0 0 400 250" preserveAspectRatio="none" class="aspect-[16/10] w-full" role="img" [attr.aria-label]="current().caption">
+    <svg
+      viewBox="0 0 400 250"
+      preserveAspectRatio="none"
+      class="aspect-[16/10] w-full"
+      role="img"
+      [attr.aria-label]="current().caption"
+    >
       <rect width="400" height="250" fill="#FFFFFF" />
       <rect width="400" height="30" fill="#f2f5fa" />
       <rect y="29" width="400" height="1" fill="#dfe2ea" />
@@ -160,8 +176,8 @@
       <rect x="286" y="214" width="34" height="7" rx="1" fill="#0E7C5A" />
     </svg>
     <span
-      class="pointer-events-none absolute bottom-2 left-2 rounded-[3px] border border-line bg-white px-1.5 py-0.5
-             font-mono text-[0.63rem] tracking-wide text-ink-3"
-    >public/{{ current().src }}</span>
+      class="pointer-events-none absolute bottom-2 left-2 rounded-lg border border-line bg-white px-2 py-0.5 font-mono text-[0.63rem] tracking-wide text-ink-3"
+      >public/{{ current().src }}</span
+    >
   </div>
 </ng-template>

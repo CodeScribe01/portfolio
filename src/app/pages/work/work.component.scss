@@ -6,21 +6,20 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  border-radius: 4px;
-  border: 1px solid #c4cad8;
+  border-radius: 999px;
+  border: 1px solid transparent;
   background: #ffffff;
-  padding: 0.5rem 1rem;
+  padding: 0.55rem 1.1rem;
   font-size: 0.9rem;
   font-weight: 600;
-  color: #454b58;
+  color: #4a5163;
   cursor: pointer;
   transition:
-    border-color 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
-    color 0.2s,
-    background 0.2s;
+    background 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
+    color 0.2s;
 
   .count {
-    font-family: 'Source Code Pro', ui-monospace, monospace;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
     font-size: 0.72rem;
     font-weight: 500;
     color: #6a7180;
@@ -28,18 +27,17 @@
   }
 
   &:hover {
-    border-color: #172e6e;
     background: #e8ecfb;
     color: #172e6e;
   }
 
   &.is-active {
-    background: #172e6e;
-    border-color: #172e6e;
+    background: #10152a;
+    border-color: #10152a;
     color: #ffffff;
 
     .count {
-      color: rgba(255, 255, 255, 0.7);
+      color: #8a93ae;
     }
   }
 }

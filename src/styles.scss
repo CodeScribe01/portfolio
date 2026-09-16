@@ -8,23 +8,23 @@
   }
 
   html {
-    @apply bg-bg text-ink;
+    @apply bg-bg-alt text-ink;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
   }
 
   body {
-    @apply bg-bg font-sans text-ink;
+    @apply bg-bg-alt font-sans text-ink;
     font-size: 16.5px;
     line-height: 1.6;
     overflow-x: hidden;
   }
 
-  /* display type is the serif; UI stays on the sans */
+  /* one grotesk across the site; weight and width carry the hierarchy */
   h1,
   h2 {
-    @apply font-serif font-bold;
+    @apply font-sans font-semibold;
     text-wrap: balance;
   }
 
@@ -42,18 +42,17 @@
   }
 
   :focus-visible {
-    @apply outline-none ring-2 ring-acc ring-offset-2 ring-offset-bg;
-    border-radius: 3px;
+    @apply outline-none ring-2 ring-acc ring-offset-2 ring-offset-bg-alt;
+    border-radius: 999px;
   }
 
   code {
-    @apply rounded-[3px] border border-line bg-bg-alt px-1 py-px font-mono text-[0.86em] text-navy;
+    @apply rounded-md border border-line bg-bg-alt px-1 py-px font-mono text-[0.86em] text-navy;
   }
 
   img {
     @apply block max-w-full;
   }
-
 }
 
 @layer components {
@@ -63,30 +62,48 @@
   }
 
   .section {
-    @apply py-[clamp(3.25rem,7vw,5.5rem)];
+    @apply py-[clamp(2.75rem,6vw,4.5rem)];
   }
 
+  /* a white band on the grey ground */
   .section-alt {
-    @apply border-y border-line bg-bg-alt;
+    @apply bg-surface;
   }
 
-  /* ---------- eyebrow + headings ---------- */
+  /* ---------- labels + headings ---------- */
   .eyebrow {
-    @apply inline-flex items-center gap-2 font-mono text-[0.72rem] font-semibold uppercase tracking-[0.11em] text-acc;
+    @apply inline-flex items-center gap-2 font-mono text-[0.71rem] font-medium uppercase tracking-[0.1em] text-navy;
+  }
 
-    &::before {
-      content: '';
-      @apply h-[3px] w-4 bg-acc;
-    }
+  /* the quieter label used inside tiles */
+  .tile-lab {
+    @apply font-mono text-[0.69rem] font-medium uppercase tracking-[0.09em] text-ink-3;
   }
 
   .h-section {
-    @apply mt-4 max-w-[20ch] text-d-2;
+    @apply mt-3 max-w-[20ch] text-d-2;
   }
 
-  /* ---------- buttons: solid fills, square-ish corners ---------- */
+  /* ---------- tiles: white surfaces on the grey ground, no borders ---------- */
+  .tile {
+    @apply flex flex-col rounded-tile bg-surface p-[clamp(1.25rem,2.2vw,1.6rem)];
+  }
+
+  .tile-lift {
+    @apply transition-transform duration-300 ease-smooth;
+
+    &:hover {
+      transform: translateY(-4px);
+    }
+  }
+
+  .card {
+    @apply rounded-tile bg-surface;
+  }
+
+  /* ---------- buttons: pills, solid fills ---------- */
   .btn {
-    @apply inline-flex items-center gap-2 rounded-md border px-[1.3rem] py-[0.78rem] text-[0.95rem]
+    @apply inline-flex items-center gap-2 rounded-pill border px-[1.3rem] py-[0.78rem] text-[0.95rem]
            font-semibold transition-colors duration-200 ease-smooth;
 
     .ar {
@@ -107,10 +124,10 @@
   }
 
   .btn-ghost {
-    @apply border-line-strong bg-surface text-ink;
+    @apply border-transparent bg-bg-alt text-ink;
 
     &:hover {
-      @apply border-navy bg-navy-soft text-navy;
+      @apply bg-navy-soft text-navy;
     }
   }
 
@@ -120,13 +137,12 @@
 
   /* ---------- chips + state ---------- */
   .tag {
-    @apply rounded-[3px] border border-navy-soft bg-navy-soft px-2 py-0.5 font-mono text-[0.71rem]
-           font-medium text-navy;
+    @apply rounded-pill bg-bg-alt px-2.5 py-1 text-[0.8rem] font-medium text-ink-2;
   }
 
   .state {
-    @apply inline-flex items-center gap-1.5 rounded-[3px] border px-2 py-[0.15rem]
-           font-mono text-[0.68rem] font-semibold uppercase tracking-[0.07em];
+    @apply inline-flex items-center gap-1.5 rounded-pill px-2.5 py-1 font-mono text-[0.67rem]
+           font-semibold uppercase tracking-[0.06em];
 
     i {
       @apply h-1.5 w-1.5 rounded-full bg-current;
@@ -134,7 +150,7 @@
   }
 
   .state-live {
-    @apply border-ok bg-ok text-white;
+    @apply bg-ok-soft text-ok;
 
     i {
       @apply animate-blip;
@@ -142,20 +158,11 @@
   }
 
   .state-build {
-    @apply border-warn bg-warn text-white;
+    @apply bg-warn-soft text-warn;
   }
 
   .state-solo {
-    @apply border-line-strong bg-bg-alt text-ink-2;
-  }
-
-  /* ---------- cards: solid, bordered, no shadow bloom ---------- */
-  .card {
-    @apply rounded-lg border border-line bg-surface transition-colors duration-200 ease-smooth;
-
-    &:hover {
-      @apply border-line-strong;
-    }
+    @apply bg-bg-alt text-ink-2;
   }
 
   /* ---------- lifecycle rail ---------- */
@@ -171,11 +178,11 @@
     }
 
     .lb {
-      @apply font-mono text-[0.65rem] uppercase tracking-[0.05em] text-ink-3;
+      @apply font-mono text-[0.64rem] uppercase tracking-[0.05em] text-ink-3;
     }
 
     &.on .pt {
-      @apply border-acc bg-acc;
+      @apply border-navy bg-navy;
     }
 
     &.on .lb {
@@ -187,7 +194,7 @@
     @apply h-[2px] w-3.5 bg-line;
 
     &.on {
-      @apply bg-acc;
+      @apply bg-navy;
     }
   }
 
@@ -211,6 +218,14 @@
       opacity: 1 !important;
       transform: none !important;
       transition: none !important;
+    }
+
+    .tile-lift {
+      transition: none;
+
+      &:hover {
+        transform: none;
+      }
     }
   }
 }

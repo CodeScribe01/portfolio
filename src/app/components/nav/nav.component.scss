@@ -7,32 +7,21 @@
   z-index: 50;
 }
 
-/* ---------- desktop links: solid underline wipes in from the left ---------- */
-.nav-link::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  bottom: -2px;
-  height: 2px;
-  width: 100%;
-  background: #172e6e;
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+/* ---------- desktop pills ---------- */
+.nav-pill {
+  transition:
+    background-color 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
+    color 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.nav-link:hover {
-  color: #12141a;
+.nav-pill:hover {
+  background: #eceff5;
+  color: #10152a;
 }
 
-.nav-link:hover::after,
-.nav-link.is-active::after {
-  transform: scaleX(1);
-  transform-origin: left;
-}
-
-.nav-link.is-active {
-  color: #172e6e;
+.nav-pill.is-active {
+  background: #10152a;
+  color: #ffffff;
   font-weight: 600;
 }
 
@@ -46,7 +35,7 @@
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   background: #ffffff;
-  border-top: 1px solid #dfe2ea;
+  border-top: 1px solid #e1e5ee;
   /* clear the iPhone home indicator */
   padding-bottom: env(safe-area-inset-bottom);
 }
@@ -96,7 +85,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nav-link::after,
+  .nav-pill,
   .tab,
   .tab::before {
     transition: none;

@@ -1,61 +1,139 @@
-<!-- ============ HERO ============ -->
-<section class="relative overflow-hidden pb-[clamp(2.5rem,6vw,3.5rem)] pt-[clamp(3rem,8vw,6rem)]">
-  <app-flow-canvas />
+<!-- ============ BENTO GRID ============ -->
+<section class="pb-[clamp(1.25rem,2.5vw,2rem)] pt-[clamp(0.75rem,2vw,1.5rem)]">
+  <div class="shell grid gap-3.5 md:grid-cols-2 lg:grid-cols-4">
+    <!-- intro -->
+    <div class="tile tile-lift p-[clamp(1.5rem,3vw,2.35rem)] md:col-span-2 lg:row-span-2" appReveal>
+      <span
+        class="inline-flex items-center gap-2.5 self-start rounded-pill bg-ok-soft py-1.5 pl-3 pr-4 text-[0.82rem] font-semibold text-ok"
+      >
+        <span class="dot relative h-[7px] w-[7px] rounded-full bg-ok"></span>
+        {{ profile.available }}
+      </span>
 
-  <div class="shell relative z-[2]">
-    <span
-      class="inline-flex items-center gap-2.5 rounded-[3px] border border-line-strong bg-surface py-1.5 pl-2.5 pr-3.5
-             font-mono text-[0.76rem] font-medium text-ink-2"
-      appReveal
-    >
-      <span class="dot relative h-[7px] w-[7px] rounded-full bg-ok"></span>
-      {{ profile.available }}
-    </span>
+      <h1 class="mt-7 max-w-[14ch] text-d-1" [class.lit]="lit()">
+        @for (word of headline; track $index; let i = $index) {
+          <span class="word inline-block overflow-hidden align-top">
+            <i
+              class="inline-block not-italic"
+              [class.text-navy]="i >= accentFrom"
+              [style.transition-delay.ms]="i * 55"
+              >{{ word }}</i
+            >
+          </span>
+          {{ ' ' }}
+        }
+      </h1>
 
-    <h1 class="mt-6 max-w-[15ch] text-d-1" [class.lit]="lit()">
-      @for (word of headline; track $index; let i = $index) {
-        <span class="word inline-block overflow-hidden align-top">
-          <i
-            class="inline-block not-italic"
-            [class.text-navy]="i >= accentFrom"
-            [style.transition-delay.ms]="i * 55"
-          >{{ word }}</i>
-        </span>
-        {{ ' ' }}
-      }
-    </h1>
+      <p class="mt-6 max-w-[48ch] leading-relaxed text-ink-2">
+        I'm Nanu — a software engineer building the platforms businesses run their day on.
+        <strong class="font-semibold text-ink"
+          >Service desks, multi-tenant POS/ERP, vendor onboarding.</strong
+        >
+        ASP.NET Core and SQL Server underneath, Angular on top.
+      </p>
 
-    <p class="mt-6 max-w-[56ch] text-[clamp(1.05rem,1.7vw,1.18rem)] leading-relaxed text-ink-2" appReveal [delay]="80">
-      I'm Nanu — a software engineer building the platforms businesses run their day on.
-      <strong class="font-semibold text-ink">Service desks, multi-tenant POS/ERP, vendor onboarding.</strong>
-      ASP.NET Core and SQL Server underneath, Angular on top, and most of the care spent where
-      records get validated and approvals change hands.
-    </p>
-
-    <div class="mt-9 flex flex-wrap gap-2.5" appReveal [delay]="160">
-      <a class="btn btn-primary" routerLink="/work">See the work <span class="ar" aria-hidden="true">→</span></a>
-      <a class="btn btn-ghost" [href]="profile.cv" target="_blank" rel="noopener">Download résumé</a>
+      <div class="mt-auto flex flex-wrap gap-2.5 pt-8">
+        <a class="btn btn-primary" routerLink="/work"
+          >See the work <span class="ar" aria-hidden="true">→</span></a
+        >
+        <a class="btn btn-ghost" [href]="profile.cv" target="_blank" rel="noopener"
+          >Download résumé</a
+        >
+      </div>
     </div>
-  </div>
-</section>
 
-<!-- ============ SOLID PROOF BAND ============ -->
-<section class="bg-navy">
-  <div class="shell">
-    <dl class="grid grid-cols-2 divide-line/20 py-9 md:grid-cols-4 md:divide-x">
-      @for (stat of stats; track stat.caption) {
-        <div class="py-3 md:px-6 md:first:pl-0">
-          <dt
-            class="font-serif text-[clamp(1.75rem,3.4vw,2.4rem)] font-bold tabular-nums text-white"
-            [appCountUp]="stat.count"
-            [suffix]="stat.suffix ?? ''"
-          >{{ stat.value }}</dt>
-          <dd class="mt-1 font-mono text-[0.72rem] uppercase tracking-[0.07em] text-white/65">
-            {{ stat.caption }}
-          </dd>
-        </div>
+    <!-- currently -->
+    <div class="tile tile-lift bg-navy text-white lg:min-h-[196px]" appReveal [delay]="60">
+      <span class="tile-lab text-navy-lite">Currently</span>
+      <h2 class="mt-auto pt-6 text-[1.3rem] font-semibold tracking-[-0.025em]">
+        {{ currentRole.title }}
+      </h2>
+      <p class="mt-1 text-[0.94rem] text-navy-lite">
+        {{ currentRole.org }} · {{ currentRole.workMode }}
+      </p>
+      <p class="mt-3 font-mono text-[0.73rem] text-navy-lite">{{ currentRole.period }}</p>
+    </div>
+
+    <!-- the exam, in saffron -->
+    <div class="tile tile-lift bg-sun text-navy lg:min-h-[196px]" appReveal [delay]="120">
+      <span class="tile-lab text-sun-ink">{{ facts[0].label }}</span>
+      <b
+        class="mt-auto pt-6 text-[clamp(2rem,3.2vw,2.7rem)] font-bold leading-[0.95] tracking-[-0.045em]"
+      >
+        {{ facts[0].value }}
+      </b>
+      <p class="mt-2.5 text-[0.89rem] font-medium text-sun-ink">{{ facts[0].caption }}</p>
+    </div>
+
+    <!-- the migration -->
+    <div class="tile tile-lift lg:min-h-[196px]" appReveal [delay]="60">
+      <span class="tile-lab">{{ facts[1].label }}</span>
+      <b
+        class="mt-auto pt-6 text-[clamp(1.6rem,2.6vw,2.05rem)] font-semibold leading-none tracking-[-0.04em] text-navy"
+      >
+        {{ facts[1].value }}
+      </b>
+      <p class="mt-2.5 text-[0.88rem] text-ink-2">{{ facts[1].caption }}</p>
+    </div>
+
+    <!-- daily stack -->
+    <div class="tile tile-lift lg:min-h-[196px]" appReveal [delay]="120">
+      <span class="tile-lab">Daily stack</span>
+      <ul class="mt-auto flex flex-wrap gap-1.5 pt-6">
+        @for (item of dailyStack; track item) {
+          <li class="tag">{{ item }}</li>
+        }
+      </ul>
+    </div>
+
+    <!-- the system, in a picture -->
+    <a
+      class="tile tile-lift relative min-h-[300px] overflow-hidden bg-line-soft p-0 md:col-span-2 lg:col-span-3"
+      routerLink="/work"
+      appReveal
+      [delay]="80"
+    >
+      @if (shotOk()) {
+        <img
+          class="absolute inset-x-4 bottom-[128px] top-4 rounded-[14px] border border-line object-cover object-left-top md:bottom-[104px]"
+          [src]="hero.shots[0].src"
+          [alt]="hero.shots[0].caption"
+          (error)="shotOk.set(false)"
+        />
+      } @else {
+        <span
+          class="absolute inset-x-4 bottom-[128px] top-4 rounded-[14px] bg-navy md:bottom-[104px]"
+        ></span>
       }
-    </dl>
+
+      <div
+        class="absolute inset-x-4 bottom-4 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-[14px] bg-surface p-4"
+      >
+        <div class="min-w-0">
+          <b class="block text-[0.98rem] font-semibold">{{ hero.name }}</b>
+          <small class="block text-[0.83rem] text-ink-2">{{ heroStack }}</small>
+        </div>
+        <span class="state state-live ml-auto"><i></i> In production</span>
+      </div>
+    </a>
+
+    <!-- contact -->
+    <a
+      class="tile tile-lift bg-ink text-white md:col-span-2 lg:col-span-1"
+      [href]="'mailto:' + profile.email"
+      appReveal
+      [delay]="140"
+    >
+      <span class="tile-lab text-ink-4">Contact</span>
+      <h2 class="mt-auto pt-6 text-[1.45rem] font-semibold leading-[1.12] tracking-[-0.03em]">
+        Hiring? Email is fastest.
+      </h2>
+      <span
+        class="mt-5 flex h-11 w-11 items-center justify-center rounded-full bg-sun text-[1.15rem] font-bold text-navy"
+        aria-hidden="true"
+        >→</span
+      >
+    </a>
   </div>
 </section>
 
@@ -64,7 +142,10 @@
 <!-- ============ FEATURED WORK ============ -->
 <section class="section">
   <div class="shell">
-    <div class="mb-[clamp(2rem,4.5vw,3rem)] flex flex-wrap items-end justify-between gap-6" appReveal>
+    <div
+      class="mb-[clamp(1.75rem,4vw,2.5rem)] flex flex-wrap items-end justify-between gap-6"
+      appReveal
+    >
       <div>
         <span class="eyebrow">Selected work</span>
         <h2 class="h-section">Three systems running against live data.</h2>
@@ -83,8 +164,10 @@
 </section>
 
 <!-- ============ ABOUT TEASER ============ -->
-<section class="section">
-  <div class="shell grid grid-cols-1 gap-[clamp(1.75rem,5vw,3.5rem)] md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+<section class="section pt-0">
+  <div
+    class="shell grid grid-cols-1 gap-[clamp(1.75rem,5vw,3.5rem)] md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]"
+  >
     <div appReveal>
       <span class="eyebrow">About</span>
       <h2 class="h-section">Nine months in, and already deep in production code.</h2>
@@ -94,19 +177,22 @@
       </a>
     </div>
 
-    <div class="card p-6" appReveal [delay]="100">
-      <div class="font-mono text-[0.71rem] font-semibold uppercase tracking-[0.09em] text-acc">Currently</div>
-      <h3 class="mt-2.5 font-serif text-[1.2rem] font-bold">{{ currentRole.title }}</h3>
-      <p class="mt-1 text-[0.96rem] font-semibold text-ink-2">{{ currentRole.org }}</p>
-      <p class="mt-0.5 font-mono text-[0.76rem] tabular-nums text-ink-3">{{ currentRole.period }}</p>
-      <p class="mt-4 text-[0.94rem] leading-relaxed text-ink-2">{{ currentRole.blurb }}</p>
-      <div class="mt-5 border-t border-line pt-4">
-        <div class="font-mono text-[0.69rem] font-semibold uppercase tracking-[0.09em] text-ink-3">Education</div>
-        <p class="mt-1.5 text-[0.94rem] text-ink-2">B.Tech CSE — RTU Kota, 2025</p>
-        <p class="mt-1.5 inline-block rounded-[3px] bg-navy px-2 py-0.5 text-[0.85rem] font-semibold text-white">
-          Qualified GATE 2026
-        </p>
-      </div>
+    <div class="tile" appReveal [delay]="100">
+      <span class="tile-lab">Education</span>
+      <h3 class="mt-3 text-[1.08rem] font-semibold tracking-[-0.02em]">
+        {{ education.qualification }}
+      </h3>
+      <p class="mt-1.5 text-[0.93rem] text-ink-2">
+        {{ education.institution }} — {{ education.affiliation }}
+      </p>
+      <p class="mt-2 font-mono text-[0.74rem] text-ink-3">
+        {{ education.period }} · {{ education.notes[0] }}
+      </p>
+      <p
+        class="mt-4 self-start rounded-pill bg-navy px-3 py-1 text-[0.85rem] font-semibold text-white"
+      >
+        Qualified GATE 2026
+      </p>
     </div>
   </div>
 </section>

@@ -32,7 +32,6 @@
 
   &:hover {
     background: #e8ecfb;
-    border-color: #172e6e;
   }
 
   &:hover .arrow {
@@ -63,7 +62,7 @@
 }
 
 .label {
-  font-family: 'Source Code Pro', ui-monospace, monospace;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: 0.69rem;
   font-weight: 600;
   text-transform: uppercase;
@@ -73,13 +72,13 @@
 
 .control {
   width: 100%;
-  border: 1px solid #c4cad8;
-  border-radius: 4px;
-  background: #ffffff;
-  padding: 0.62rem 0.8rem;
+  border: 1px solid #e1e5ee;
+  border-radius: 14px;
+  background: #eceff5;
+  padding: 0.7rem 0.95rem;
   font-family: inherit;
   font-size: 0.96rem;
-  color: #12141a;
+  color: #10152a;
   transition:
     border-color 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
     background 0.2s;
@@ -89,13 +88,14 @@
   }
 
   &:hover {
-    border-color: #6a7180;
+    border-color: #c7cedb;
   }
 
   &:focus {
     outline: none;
-    border-color: #2b4bd8;
-    box-shadow: 0 0 0 3px rgba(43, 75, 216, 0.15);
+    background: #ffffff;
+    border-color: #172e6e;
+    box-shadow: 0 0 0 3px rgba(23, 46, 110, 0.14);
   }
 
   &.invalid {

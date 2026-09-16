@@ -1,8 +1,7 @@
-export interface Stat {
+export interface Fact {
+  /** the mono label in the tile's top-left corner */
+  label: string;
   value: string;
-  /** numeric portion for the count-up animation; omit for non-numeric values */
-  count?: number;
-  suffix?: string;
   caption: string;
 }
 
@@ -27,11 +26,14 @@ export const SUMMARY =
   'ERP and CRM integration, and production issues on a live multi-tenant platform — usually alongside ' +
   'the stakeholders who reported them.';
 
-export const STATS: Stat[] = [
-  { value: '4', count: 4, caption: 'Production systems' },
-  { value: '.NET 10', caption: 'Migration across 5 projects' },
-  { value: '17', count: 17, caption: 'REST API endpoints' },
-  { value: 'GATE 2026', caption: 'Qualified — CS & IT' },
+/** the two fact tiles on the Home grid — FACTS[0] is the saffron one */
+export const FACTS: Fact[] = [
+  { label: 'Exam', value: 'GATE 2026', caption: 'Qualified — Computer Science & IT' },
+  {
+    label: 'Migration',
+    value: '.NET 4.8 → 10',
+    caption: 'Five projects moved, no API contract changes',
+  },
 ];
 
 /**
