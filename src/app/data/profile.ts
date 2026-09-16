@@ -58,3 +58,14 @@ export const GOOGLE_FORM = {
     message: 'entry.362654969',
   },
 } as const;
+
+/**
+ * Footer visit counter — Abacus (https://jasoncameron.dev/abacus/), a free counter API that
+ * needs no signup. `/hit` adds one and returns the new total, creating the counter on first
+ * use; `/get` only reads it. A counter expires after six months without any request.
+ */
+export const VISIT_COUNTER = {
+  endpoint: 'https://abacus.jasoncameron.dev',
+  namespace: 'codescribe01-portfolio',
+  key: 'visits',
+} as const;
