@@ -82,7 +82,11 @@ anything needing media queries.
   404s on Pages.
 - Filenames are case-sensitive on the Pages host even though Windows isn't, so a path in `projects.ts`
   must match its file exactly.
-- `.github/workflows/deploy.yml` builds on every push to `master` with
+- Two designs are kept as branches: `master` (original) and `master-modern-UI` (bento redesign).
+  Whichever was deployed last is live; switch by running the deploy workflow manually on the other
+  branch. The `github-pages` environment only deploys branches listed under its deployment branch
+  rules, so a new branch must be added there before it can go live.
+- `.github/workflows/deploy.yml` builds on every push to `master` or `master-modern-UI` with
   `--base-href "/<repo-name>/"` (read from the repo name, so a rename can't break it), copies
   `index.html` to `404.html` so deep links like `/work` survive a refresh, adds `.nojekyll`, and
   deploys to Pages. Output is `dist/portfolio-nanu/browser` — the Angular project name, not the repo name.

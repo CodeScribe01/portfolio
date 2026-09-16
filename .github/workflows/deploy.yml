@@ -1,8 +1,12 @@
 name: Deploy to GitHub Pages
 
 on:
+  # Two versions of the site live side by side: master (the original design) and
+  # master-modern-UI (the bento redesign). Whichever branch was pushed or run most
+  # recently is the one on Pages. To switch without pushing: Actions -> "Deploy to
+  # GitHub Pages" -> Run workflow -> pick the branch under "Use workflow from".
   push:
-    branches: [master]
+    branches: [master, master-modern-UI]
   workflow_dispatch:
 
 permissions:
