@@ -13,6 +13,8 @@ import { CtaPanelComponent } from '../../components/cta-panel/cta-panel.componen
 import { TechRowComponent } from '../../components/tech-row/tech-row.component';
 import { RevealDirective } from '../../directives/reveal.directive';
 import { CopyDirective } from '../../directives/copy.directive';
+import { TiltDirective } from '../../directives/tilt.directive';
+import { MagneticDirective } from '../../directives/magnetic.directive';
 import { PROFILE, SUMMARY, FACTS } from '../../data/profile';
 import { FEATURED } from '../../data/projects';
 import { ROLES, EDUCATION } from '../../data/experience';
@@ -29,6 +31,8 @@ import { TECH_ROW } from '../../data/tech-stack';
     TechRowComponent,
     RevealDirective,
     CopyDirective,
+    TiltDirective,
+    MagneticDirective,
   ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',

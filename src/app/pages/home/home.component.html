@@ -33,17 +33,17 @@
       </p>
 
       <div class="mt-auto flex flex-wrap gap-2.5 pt-8">
-        <a class="btn btn-primary" routerLink="/work"
+        <a class="btn btn-primary" routerLink="/work" appMagnetic
           >See the work <span class="ar" aria-hidden="true">→</span></a
         >
-        <a class="btn btn-ghost" [href]="profile.cv" target="_blank" rel="noopener"
+        <a class="btn btn-ghost" [href]="profile.cv" target="_blank" rel="noopener" appMagnetic
           >Download résumé</a
         >
       </div>
     </div>
 
     <!-- currently -->
-    <div class="tile tile-lift bg-navy text-white lg:min-h-[196px]" appReveal [delay]="60">
+    <div class="tile tile-lift bg-navy text-white lg:min-h-[196px]" appTilt appReveal [delay]="60">
       <span class="tile-lab text-navy-lite">Currently</span>
       <h2 class="mt-auto pt-6 text-[1.3rem] font-semibold tracking-[-0.025em]">
         {{ currentRole.title }}
@@ -55,7 +55,7 @@
     </div>
 
     <!-- the exam, in saffron -->
-    <div class="tile tile-lift bg-sun text-navy lg:min-h-[196px]" appReveal [delay]="120">
+    <div class="tile tile-lift bg-sun text-navy lg:min-h-[196px]" appTilt appReveal [delay]="120">
       <span class="tile-lab text-sun-ink">{{ facts[0].label }}</span>
       <b
         class="mt-auto pt-6 text-[clamp(2rem,3.2vw,2.7rem)] font-bold leading-[0.95] tracking-[-0.045em]"
@@ -66,7 +66,7 @@
     </div>
 
     <!-- the migration -->
-    <div class="tile tile-lift lg:min-h-[196px]" appReveal [delay]="60">
+    <div class="tile tile-lift lg:min-h-[196px]" appTilt appReveal [delay]="60">
       <span class="tile-lab">{{ facts[1].label }}</span>
       <b
         class="mt-auto pt-6 text-[clamp(1.6rem,2.6vw,2.05rem)] font-semibold leading-none tracking-[-0.04em] text-navy"
@@ -77,7 +77,7 @@
     </div>
 
     <!-- daily stack -->
-    <div class="tile tile-lift lg:min-h-[196px]" appReveal [delay]="120">
+    <div class="tile tile-lift lg:min-h-[196px]" appTilt appReveal [delay]="120">
       <span class="tile-lab">Daily stack</span>
       <ul class="mt-auto flex flex-wrap gap-1.5 pt-6">
         @for (item of dailyStack; track item) {
@@ -122,6 +122,7 @@
     <!-- contact -->
     <div
       class="tile tile-lift bg-ink text-white md:col-span-2 lg:col-span-1"
+      appTilt
       appReveal
       [delay]="140"
     >

@@ -1,0 +1,141 @@
+:host {
+  display: contents;
+}
+
+.cmdk-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(16, 21, 42, 0.5);
+}
+
+.cmdk {
+  position: fixed;
+  z-index: 201;
+  left: 50%;
+  top: 14vh;
+  transform: translateX(-50%);
+  width: min(560px, calc(100vw - 2rem));
+  background: #ffffff;
+  border: 1px solid #e1e5ee;
+  border-radius: 18px;
+  box-shadow: 0 24px 60px -12px rgba(16, 21, 42, 0.35);
+  overflow: hidden;
+}
+
+.cmdk-field {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid #eceef3;
+}
+
+.cmdk-badge {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #172e6e;
+  background: #e8ecfb;
+  border-radius: 6px;
+  padding: 0.15rem 0.4rem;
+}
+
+.cmdk-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: 1rem;
+  color: #10152a;
+
+  &::placeholder {
+    color: #9aa1b0;
+  }
+}
+
+.cmdk-list {
+  max-height: 340px;
+  overflow-y: auto;
+  padding: 0.4rem;
+  margin: 0;
+  list-style: none;
+}
+
+.cmdk-item {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.6rem 0.7rem;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.cmdk-item.is-active {
+  background: #eceff5;
+}
+
+.cmdk-ico {
+  display: inline-flex;
+  width: 1.4rem;
+  justify-content: center;
+  color: #172e6e;
+  font-weight: 700;
+}
+
+.cmdk-label {
+  font-weight: 600;
+  font-size: 0.94rem;
+  color: #10152a;
+}
+
+.cmdk-hint {
+  margin-left: auto;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.72rem;
+  color: #8a93ae;
+  white-space: nowrap;
+}
+
+.cmdk-empty {
+  padding: 1rem;
+  text-align: center;
+  color: #6a7180;
+  font-size: 0.9rem;
+}
+
+.cmdk-foot {
+  display: flex;
+  gap: 1.1rem;
+  padding: 0.6rem 1rem;
+  border-top: 1px solid #eceef3;
+  font-size: 0.72rem;
+  color: #6a7180;
+
+  kbd {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    background: #eceff5;
+    border-radius: 5px;
+    padding: 0 0.3rem;
+    margin-right: 0.15rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cmdk {
+    animation: cmdk-in 0.16s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  @keyframes cmdk-in {
+    from {
+      opacity: 0;
+      transform: translateX(-50%) translateY(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  }
+}

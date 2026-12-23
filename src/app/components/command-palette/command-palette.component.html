@@ -1,0 +1,47 @@
+@if (cmd.isOpen()) {
+  <div class="cmdk-backdrop" (click)="cmd.close()"></div>
+
+  <div class="cmdk" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="cmdk-field">
+      <span class="cmdk-badge" aria-hidden="true">⌘K</span>
+      <input
+        #search
+        type="text"
+        class="cmdk-input"
+        placeholder="Jump to a page, copy email, open a link…"
+        role="combobox"
+        aria-expanded="true"
+        aria-controls="cmdk-list"
+        autocomplete="off"
+        spellcheck="false"
+        [value]="query()"
+        (input)="onQuery(search.value)"
+      />
+    </div>
+
+    <ul class="cmdk-list" id="cmdk-list" role="listbox" aria-label="Commands">
+      @for (item of results(); track item.label; let i = $index) {
+        <li
+          role="option"
+          class="cmdk-item"
+          [class.is-active]="selected() === i"
+          [attr.aria-selected]="selected() === i"
+          (mouseenter)="selected.set(i)"
+          (click)="execute(item)"
+        >
+          <span class="cmdk-ico" aria-hidden="true">{{ item.icon }}</span>
+          <span class="cmdk-label">{{ item.label }}</span>
+          <span class="cmdk-hint">{{ item.hint }}</span>
+        </li>
+      } @empty {
+        <li class="cmdk-empty">No matches.</li>
+      }
+    </ul>
+
+    <div class="cmdk-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> move</span>
+      <span><kbd>↵</kbd> select</span>
+      <span><kbd>esc</kbd> close</span>
+    </div>
+  </div>
+}

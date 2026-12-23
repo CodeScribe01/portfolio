@@ -10,6 +10,7 @@ import {
 import { isPlatformBrowser } from '@angular/common';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { PROFILE } from '../../data/profile';
+import { CommandService } from '../../services/command.service';
 
 @Component({
   selector: 'app-nav',
@@ -22,6 +23,7 @@ import { PROFILE } from '../../data/profile';
 export class NavComponent implements AfterViewInit {
   private readonly platformId = inject(PLATFORM_ID);
 
+  protected readonly cmd = inject(CommandService);
   protected readonly profile = PROFILE;
   protected readonly stuck = signal(false);
   protected readonly progress = signal(0);

@@ -25,6 +25,31 @@
   font-weight: 600;
 }
 
+/* ---------- ⌘K palette trigger ---------- */
+.cmdk-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  border-radius: 999px;
+  border: 1px solid #e1e5ee;
+  background: #ffffff;
+  padding: 0.5rem 0.7rem;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #4a5163;
+  transition:
+    background-color 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.2s,
+    color 0.2s;
+
+  &:hover {
+    background: #eceff5;
+    border-color: #c7cedb;
+    color: #10152a;
+  }
+}
+
 /* ---------- mobile bottom bar ---------- */
 .tabbar {
   position: fixed;
@@ -86,6 +111,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .nav-pill,
+  .cmdk-trigger,
   .tab,
   .tab::before {
     transition: none;
