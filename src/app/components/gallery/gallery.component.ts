@@ -50,6 +50,14 @@ export class GalleryComponent implements OnDestroy {
   protected readonly current = computed(() => this.shots()[this.active()]);
   protected readonly total = computed(() => this.shots().length);
   protected readonly hasMany = computed(() => !this.compact() && this.total() > 1);
+  /** more than one shot → show arrows, dots and allow swipe (both views) */
+  protected readonly canSwap = computed(() => this.total() > 1);
+
+  // horizontal swipe / drag across the image
+  private swipeX = 0;
+  private swipeY = 0;
+  private swipeActive = false;
+  private suppressClick = false;
 
   protected isMissing(index: number): boolean {
     return this.failed().has(index);
@@ -82,7 +90,29 @@ export class GalleryComponent implements OnDestroy {
     this.active.set((this.active() + delta + count) % count);
   }
 
+  protected onPointerDown(event: PointerEvent): void {
+    this.swipeX = event.clientX;
+    this.swipeY = event.clientY;
+    this.swipeActive = true;
+  }
+
+  protected onPointerUp(event: PointerEvent): void {
+    if (!this.swipeActive) return;
+    this.swipeActive = false;
+    const dx = event.clientX - this.swipeX;
+    const dy = event.clientY - this.swipeY;
+    // a mostly-horizontal drag past the threshold swaps the image
+    if (this.total() > 1 && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      this.step(dx < 0 ? 1 : -1);
+      this.suppressClick = true; // this was a swipe, not a tap — don't open the lightbox
+    }
+  }
+
   protected open(): void {
+    if (this.suppressClick) {
+      this.suppressClick = false;
+      return;
+    }
     if (this.compact()) return;
     this.lightbox.set(true);
     this.lockScroll(true);

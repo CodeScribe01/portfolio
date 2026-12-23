@@ -1,49 +1,93 @@
 <figure class="m-0">
   <!-- main view -->
-  <button
-    #trigger
-    type="button"
-    class="view relative block w-full overflow-hidden rounded-2xl border border-line bg-surface"
-    [class.cursor-zoom-in]="!compact()"
-    [class.cursor-default]="compact()"
-    [attr.aria-label]="compact() ? null : 'Open ' + name() + ' screenshots full size'"
-    [attr.tabindex]="compact() ? -1 : 0"
-    (click)="open()"
-  >
-    @if (isMissing(active())) {
-      <ng-container [ngTemplateOutlet]="placeholder" />
-    } @else {
-      <span
-        class="gallery-skeleton pointer-events-none absolute inset-0 bg-bg-alt"
-        [class.is-hidden]="isLoaded(active())"
-        aria-hidden="true"
-      ></span>
-      <img
-        [src]="current().src"
-        [alt]="current().caption"
-        loading="lazy"
-        decoding="async"
-        class="gallery-img aspect-[16/10] w-full object-cover object-top"
-        [class.is-loading]="!isLoaded(active())"
-        (load)="onLoad(active())"
-        (error)="onError(active())"
-      />
+  <div class="view-wrap relative">
+    <button
+      #trigger
+      type="button"
+      class="view relative block w-full overflow-hidden rounded-2xl border border-line bg-surface"
+      [class.cursor-zoom-in]="!compact()"
+      [class.cursor-default]="compact()"
+      [attr.aria-label]="compact() ? null : 'Open ' + name() + ' screenshots full size'"
+      [attr.tabindex]="compact() ? -1 : 0"
+      (pointerdown)="onPointerDown($event)"
+      (pointerup)="onPointerUp($event)"
+      (click)="open()"
+    >
+      @if (isMissing(active())) {
+        <ng-container [ngTemplateOutlet]="placeholder" />
+      } @else {
+        <span
+          class="gallery-skeleton pointer-events-none absolute inset-0 bg-bg-alt"
+          [class.is-hidden]="isLoaded(active())"
+          aria-hidden="true"
+        ></span>
+        <img
+          [src]="current().src"
+          [alt]="current().caption"
+          loading="lazy"
+          decoding="async"
+          class="gallery-img aspect-[16/10] w-full object-cover object-top"
+          [class.is-loading]="!isLoaded(active())"
+          (load)="onLoad(active())"
+          (error)="onError(active())"
+        />
+      }
+    </button>
+
+    @if (canSwap()) {
+      <button
+        type="button"
+        class="gallery-nav is-left"
+        aria-label="Previous screenshot"
+        (click)="step(-1)"
+      >
+        ‹
+      </button>
+      <button
+        type="button"
+        class="gallery-nav is-right"
+        aria-label="Next screenshot"
+        (click)="step(1)"
+      >
+        ›
+      </button>
     }
-  </button>
+  </div>
 
   <figcaption class="mt-2.5 flex items-baseline justify-between gap-3">
     <span class="text-[0.86rem] text-ink-2">{{ current().caption }}</span>
-    @if (hasMany()) {
+    @if (canSwap()) {
       <span class="shrink-0 font-mono text-[0.72rem] tabular-nums text-ink-3">
         {{ active() + 1 }} / {{ total() }}
       </span>
     }
   </figcaption>
 
-  <!-- thumbnails -->
+  <!-- dots: the swap indicator on phones (and compact cards) -->
+  @if (canSwap()) {
+    <div
+      class="mt-3 flex justify-center gap-2 sm:hidden"
+      role="tablist"
+      [attr.aria-label]="name() + ' screenshots'"
+    >
+      @for (shot of shots(); track shot.src; let i = $index) {
+        <button
+          type="button"
+          role="tab"
+          class="dot-btn"
+          [class.is-active]="active() === i"
+          [attr.aria-selected]="active() === i"
+          [attr.aria-label]="'Go to screenshot ' + (i + 1)"
+          (click)="select(i)"
+        ></button>
+      }
+    </div>
+  }
+
+  <!-- thumbnails: the desktop strip -->
   @if (hasMany()) {
     <div
-      class="mt-3 flex flex-wrap gap-2"
+      class="mt-3 hidden flex-wrap gap-2 sm:flex"
       role="tablist"
       [attr.aria-label]="name() + ' screenshots'"
     >
@@ -111,7 +155,9 @@
         <img
           [src]="current().src"
           [alt]="current().caption"
-          class="max-h-full max-w-full object-contain"
+          class="lightbox-img max-h-full max-w-full object-contain"
+          (pointerdown)="onPointerDown($event)"
+          (pointerup)="onPointerUp($event)"
           (error)="onError(active())"
         />
       }
