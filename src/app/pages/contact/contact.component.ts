@@ -9,6 +9,7 @@ import {
 import { isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RevealDirective } from '../../directives/reveal.directive';
+import { CopyDirective } from '../../directives/copy.directive';
 import { PROFILE, GOOGLE_FORM } from '../../data/profile';
 
 interface Channel {
@@ -25,7 +26,7 @@ type SendState = 'idle' | 'sending' | 'sent' | 'error';
   selector: 'app-contact',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FormsModule, RevealDirective],
+  imports: [FormsModule, RevealDirective, CopyDirective],
   templateUrl: './contact.component.html',
   styleUrl: './contact.component.scss',
 })

@@ -8,6 +8,8 @@ import {
   PLATFORM_ID,
   HostListener,
   OnDestroy,
+  viewChild,
+  ElementRef,
 } from '@angular/core';
 import { isPlatformBrowser, NgTemplateOutlet } from '@angular/common';
 import { Shot } from '../../data/projects';
@@ -37,6 +39,13 @@ export class GalleryComponent implements OnDestroy {
   protected readonly active = signal(0);
   protected readonly lightbox = signal(false);
   private readonly failed = signal<ReadonlySet<number>>(new Set<number>());
+  /** indices whose image has finished loading — drives the skeleton + fade-in */
+  private readonly loaded = signal<ReadonlySet<number>>(new Set<number>());
+
+  // refs for lightbox focus management
+  private readonly triggerRef = viewChild<ElementRef<HTMLElement>>('trigger');
+  private readonly closeRef = viewChild<ElementRef<HTMLButtonElement>>('closeBtn');
+  private readonly dialogRef = viewChild<ElementRef<HTMLElement>>('dialog');
 
   protected readonly current = computed(() => this.shots()[this.active()]);
   protected readonly total = computed(() => this.shots().length);
@@ -50,6 +59,17 @@ export class GalleryComponent implements OnDestroy {
     const next = new Set(this.failed());
     next.add(index);
     this.failed.set(next);
+  }
+
+  protected isLoaded(index: number): boolean {
+    return this.loaded().has(index);
+  }
+
+  protected onLoad(index: number): void {
+    if (this.loaded().has(index)) return;
+    const next = new Set(this.loaded());
+    next.add(index);
+    this.loaded.set(next);
   }
 
   protected select(index: number): void {
@@ -66,26 +86,66 @@ export class GalleryComponent implements OnDestroy {
     if (this.compact()) return;
     this.lightbox.set(true);
     this.lockScroll(true);
+    // move focus into the dialog once it has rendered
+    this.focusLater(() => this.closeRef()?.nativeElement.focus());
   }
 
   protected close(): void {
     this.lightbox.set(false);
     this.lockScroll(false);
+    // return focus to the thumbnail/view that opened it
+    this.focusLater(() => this.triggerRef()?.nativeElement.focus());
   }
 
   @HostListener('document:keydown', ['$event'])
   protected onKey(event: KeyboardEvent): void {
     if (!this.lightbox()) return;
-    if (event.key === 'Escape') {
-      event.preventDefault();
-      this.close();
-    } else if (event.key === 'ArrowRight') {
-      event.preventDefault();
-      this.step(1);
-    } else if (event.key === 'ArrowLeft') {
-      event.preventDefault();
-      this.step(-1);
+    switch (event.key) {
+      case 'Escape':
+        event.preventDefault();
+        this.close();
+        break;
+      case 'ArrowRight':
+        event.preventDefault();
+        this.step(1);
+        break;
+      case 'ArrowLeft':
+        event.preventDefault();
+        this.step(-1);
+        break;
+      case 'Tab':
+        this.trapTab(event);
+        break;
     }
+  }
+
+  /** keep Tab focus cycling inside the open lightbox */
+  private trapTab(event: KeyboardEvent): void {
+    if (!isPlatformBrowser(this.platformId)) return;
+    const dialog = this.dialogRef()?.nativeElement;
+    if (!dialog) return;
+    const items = Array.from(dialog.querySelectorAll<HTMLElement>('button')).filter(
+      (el) => !el.hasAttribute('disabled')
+    );
+    if (!items.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    const activeEl = document.activeElement as HTMLElement | null;
+    if (!activeEl || !dialog.contains(activeEl)) {
+      event.preventDefault();
+      first.focus();
+    } else if (event.shiftKey && activeEl === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && activeEl === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
+  private focusLater(fn: () => void): void {
+    if (!isPlatformBrowser(this.platformId)) return;
+    setTimeout(fn, 0);
   }
 
   ngOnDestroy(): void {

@@ -54,6 +54,35 @@
   }
 }
 
+/* ---------- copy-email pill ---------- */
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border-radius: 999px;
+  border: 1px solid #e1e5ee;
+  background: #ffffff;
+  padding: 0.2rem 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #172e6e;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+
+  &:hover {
+    background: #e8ecfb;
+    border-color: #c7cedb;
+  }
+
+  &.is-copied {
+    color: #0e7c5a;
+    border-color: #0e7c5a;
+    background: #e7f5ee;
+  }
+}
+
 /* ---------- form ---------- */
 .field {
   display: flex;
@@ -118,7 +147,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .control {
+  .control,
+  .copy-btn {
     transition: none;
   }
 }

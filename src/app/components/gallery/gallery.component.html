@@ -1,8 +1,9 @@
 <figure class="m-0">
   <!-- main view -->
   <button
+    #trigger
     type="button"
-    class="view block w-full overflow-hidden rounded-2xl border border-line bg-surface"
+    class="view relative block w-full overflow-hidden rounded-2xl border border-line bg-surface"
     [class.cursor-zoom-in]="!compact()"
     [class.cursor-default]="compact()"
     [attr.aria-label]="compact() ? null : 'Open ' + name() + ' screenshots full size'"
@@ -12,12 +13,19 @@
     @if (isMissing(active())) {
       <ng-container [ngTemplateOutlet]="placeholder" />
     } @else {
+      <span
+        class="gallery-skeleton pointer-events-none absolute inset-0 bg-bg-alt"
+        [class.is-hidden]="isLoaded(active())"
+        aria-hidden="true"
+      ></span>
       <img
         [src]="current().src"
         [alt]="current().caption"
         loading="lazy"
         decoding="async"
-        class="aspect-[16/10] w-full object-cover object-top"
+        class="gallery-img aspect-[16/10] w-full object-cover object-top"
+        [class.is-loading]="!isLoaded(active())"
+        (load)="onLoad(active())"
         (error)="onError(active())"
       />
     }
@@ -75,6 +83,7 @@
 <!-- lightbox -->
 @if (lightbox()) {
   <div
+    #dialog
     class="fixed inset-0 z-[120] flex flex-col bg-ink"
     role="dialog"
     aria-modal="true"
@@ -86,6 +95,7 @@
         {{ active() + 1 }} / {{ total() }}
       </span>
       <button
+        #closeBtn
         type="button"
         class="shrink-0 rounded border border-white/25 px-3 py-1.5 font-mono text-[0.72rem] uppercase tracking-wider text-white hover:bg-white/10"
         (click)="close()"

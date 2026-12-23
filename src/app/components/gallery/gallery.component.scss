@@ -44,10 +44,46 @@
   }
 }
 
+/* ---------- load skeleton + fade-in ---------- */
+.gallery-img {
+  transition: opacity 0.3s ease;
+
+  &.is-loading {
+    opacity: 0;
+  }
+}
+
+.gallery-skeleton {
+  transition: opacity 0.3s ease;
+
+  &.is-hidden {
+    opacity: 0;
+  }
+}
+
+/* a solid opacity pulse (no gradient/blur) only when motion is welcome */
+@media (prefers-reduced-motion: no-preference) {
+  .gallery-skeleton:not(.is-hidden) {
+    animation: gallery-skeleton-pulse 1.4s ease-in-out infinite;
+  }
+}
+
+@keyframes gallery-skeleton-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .view,
   .thumb,
-  .nav-btn {
+  .nav-btn,
+  .gallery-img,
+  .gallery-skeleton {
     transition: none;
   }
 }

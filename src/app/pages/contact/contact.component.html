@@ -27,6 +27,34 @@
       <dl class="mt-10 flex flex-col gap-5 border-t border-line pt-6" appReveal [delay]="240">
         <div>
           <dt class="font-mono text-[0.69rem] font-semibold uppercase tracking-[0.09em] text-ink-3">
+            Email
+          </dt>
+          <dd class="mt-1.5 flex flex-wrap items-center gap-2.5">
+            <a
+              class="text-[0.95rem] font-semibold text-ink underline-offset-2 hover:underline"
+              [href]="'mailto:' + profile.email"
+              >{{ profile.email }}</a
+            >
+            <button
+              type="button"
+              class="copy-btn"
+              [class.is-copied]="copy.copied()"
+              [appCopy]="profile.email"
+              #copy="appCopy"
+              (click)="copy.copy()"
+              [attr.aria-label]="
+                copy.copied() ? 'Email address copied to clipboard' : 'Copy email address'
+              "
+            >
+              {{ copy.copied() ? 'Copied ✓' : 'Copy' }}
+            </button>
+            <span class="sr-only" aria-live="polite">{{
+              copy.copied() ? 'Email copied to clipboard' : ''
+            }}</span>
+          </dd>
+        </div>
+        <div>
+          <dt class="font-mono text-[0.69rem] font-semibold uppercase tracking-[0.09em] text-ink-3">
             Based in
           </dt>
           <dd class="mt-1 text-[0.95rem] text-ink-2">{{ profile.location }}</dd>

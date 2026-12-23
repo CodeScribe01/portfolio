@@ -98,6 +98,8 @@
           class="absolute inset-x-4 bottom-[128px] top-4 rounded-[14px] border border-line object-cover object-left-top md:bottom-[104px]"
           [src]="hero.shots[0].src"
           [alt]="hero.shots[0].caption"
+          loading="lazy"
+          decoding="async"
           (error)="shotOk.set(false)"
         />
       } @else {
@@ -118,22 +120,40 @@
     </a>
 
     <!-- contact -->
-    <a
+    <div
       class="tile tile-lift bg-ink text-white md:col-span-2 lg:col-span-1"
-      [href]="'mailto:' + profile.email"
       appReveal
       [delay]="140"
     >
       <span class="tile-lab text-ink-4">Contact</span>
-      <h2 class="mt-auto pt-6 text-[1.45rem] font-semibold leading-[1.12] tracking-[-0.03em]">
-        Hiring? Email is fastest.
-      </h2>
-      <span
-        class="mt-5 flex h-11 w-11 items-center justify-center rounded-full bg-sun text-[1.15rem] font-bold text-navy"
-        aria-hidden="true"
-        >→</span
+      <a
+        class="mt-auto pt-6 text-[1.45rem] font-semibold leading-[1.12] tracking-[-0.03em] underline-offset-4 hover:underline"
+        [href]="'mailto:' + profile.email"
+        >Hiring? Email is fastest.</a
       >
-    </a>
+      <div class="mt-5 flex flex-wrap items-center gap-2.5">
+        <span class="font-mono text-[0.82rem] text-ink-4 break-all">{{ profile.email }}</span>
+        <button
+          type="button"
+          class="rounded-pill px-3 py-1.5 text-[0.8rem] font-bold transition-colors"
+          [class.bg-sun]="!copy.copied()"
+          [class.text-navy]="!copy.copied()"
+          [class.bg-ok]="copy.copied()"
+          [class.text-white]="copy.copied()"
+          [appCopy]="profile.email"
+          #copy="appCopy"
+          (click)="copy.copy()"
+          [attr.aria-label]="
+            copy.copied() ? 'Email address copied to clipboard' : 'Copy email address'
+          "
+        >
+          {{ copy.copied() ? 'Copied ✓' : 'Copy' }}
+        </button>
+        <span class="sr-only" aria-live="polite">{{
+          copy.copied() ? 'Email copied to clipboard' : ''
+        }}</span>
+      </div>
+    </div>
   </div>
 </section>
 
