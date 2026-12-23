@@ -38,8 +38,18 @@ jobs:
       - run: npx ng build --base-href "/${{ github.event.repository.name }}/"
 
       # Pages has no SPA rewrite: it serves 404.html for any unknown path, so
-      # handing it index.html makes deep links like /work and /about work
-      - run: cp dist/portfolio-nanu/browser/index.html dist/portfolio-nanu/browser/404.html
+      # handing it index.html makes deep links like /work and /about work.
+      # But a 404-status page has its OG/Twitter tags ignored by link-preview
+      # crawlers (WhatsApp, Slack, iMessage), so a shared deep link shows no card.
+      # Give each real route its own index.html too: then /work, /about, /contact
+      # resolve with HTTP 200 and preview properly. 404.html stays the catch-all.
+      - run: |
+          cd dist/portfolio-nanu/browser
+          cp index.html 404.html
+          for route in work about contact; do
+            mkdir -p "$route"
+            cp index.html "$route/index.html"
+          done
 
       # stop Jekyll from stripping files and folders that begin with _
       - run: touch dist/portfolio-nanu/browser/.nojekyll
