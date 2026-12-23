@@ -109,4 +109,5 @@ submission with Reply-To set to the sender.
   looks.
 - Copy: flat bullet lists (nested per-project sub-headings were tried and rejected); outcome metrics
   over volume counts (no lines-of-code or file counts); every claim must match the owner's current CV.
-- Keep personal contact details off the site: no street address or phone number.
+- Keep personal contact details off the site pages: no street address or phone number. `cv.pdf`
+  carries both on purpose — the owner's choice, don't flag it.

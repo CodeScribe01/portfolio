@@ -38,6 +38,15 @@ Paths and captions live in `src/app/data/projects.ts` (`shots`).
 | `approval.png`    | Tokenized approval portal, per-line approve/reject     |
 | `grid.png`        | AG-Grid list view — workflow and commercial status     |
 
+## MandelX/
+| File              | Caption shown                                                              |
+|-------------------|----------------------------------------------------------------------------|
+| `dashboard.png`   | Workspace dashboard in the Warm light theme                                |
+| `appearance.png`  | Appearance settings: the workspace look, plus a personal theme pick        |
+
+The folder name is capitalised: paths in `projects.ts` must keep `MandelX` exactly, as the Pages
+host is case-sensitive.
+
 ## vendor-onboarding/
 | File              | Caption shown                                    |
 |-------------------|--------------------------------------------------|

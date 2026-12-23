@@ -1,0 +1,958 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio Launch Film — Nanu Banshival</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+<style>
+/* ==========================================================================
+   Launch film for codescribe01.github.io/portfolio
+   One local file. Score is synthesised in the browser (Web Audio), so there
+   is no audio to download. 100 BPM, every scene a whole number of bars.
+   ========================================================================== */
+:root {
+  color-scheme: dark;
+  --deep: #0A1130;
+  --deeper: #060B22;
+  --navy: #172E6E;
+  --navy-2: #21387C;
+  --lite: #9FB2EE;
+  --sun: #F2B138;
+  --paper: #ECEFF5;
+  --white: #FFFFFF;
+  --ink: #10152A;
+  --ink-2: #4A5163;
+  --ink-3: #6A7180;
+  --ok: #0E7C5A;
+  --ok-soft: #E7F5EE;
+  --line: #E1E5EE;
+  --sans: "Instrument Sans", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+h1, h2, h3, p, ul, figure, dl { margin: 0; }
+ul { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; cursor: pointer; }
+
+body {
+  background: var(--deeper);
+  color: var(--white);
+  font: 400 16px/1.5 var(--sans);
+  padding-inline: clamp(16px, 3vw, 32px);
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+:focus-visible { outline: 2px solid var(--sun); outline-offset: 3px; border-radius: 6px; }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding-block: clamp(20px, 4vw, 40px) 56px; }
+
+.head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; margin-bottom: 16px; }
+.head h1 { font-size: clamp(1.25rem, 2.6vw, 1.6rem); font-weight: 600; letter-spacing: -0.03em; }
+.head .sub { font: 500 12px/1.4 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--lite); }
+
+/* ---------- stage ---------- */
+.stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--deep);
+  border: 1px solid #22305F;
+}
+.reel {
+  position: absolute;
+  top: 0; left: 0;
+  width: 1280px;
+  height: 720px;
+  transform-origin: 0 0;
+  transform: scale(var(--s, 1));
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.32s ease, visibility 0s linear 0.32s;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 64px 72px;
+}
+.scene.on { opacity: 1; visibility: visible; transition: opacity 0.32s ease; }
+
+.kicker { font: 600 13px/1 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--sun); }
+
+/* ---------- overlays: wipe, meter, timecode ---------- */
+.wipe {
+  position: absolute; inset: 0; z-index: 30; pointer-events: none;
+  background: var(--sun); transform: scaleX(0); transform-origin: left;
+}
+.wipe.go { animation: wipe 0.42s cubic-bezier(0.65, 0, 0.35, 1) both; }
+@keyframes wipe {
+  0% { transform: scaleX(0); transform-origin: left; }
+  48% { transform: scaleX(1); transform-origin: left; }
+  52% { transform: scaleX(1); transform-origin: right; }
+  100% { transform: scaleX(0); transform-origin: right; }
+}
+
+.hud {
+  position: absolute; z-index: 25; bottom: 26px; right: 30px;
+  display: flex; align-items: flex-end; gap: 16px; pointer-events: none;
+}
+.tc { font: 500 13px/1 var(--mono); letter-spacing: 0.08em; color: #8FA0DA; font-variant-numeric: tabular-nums; }
+.meter { display: none; align-items: flex-end; gap: 3px; height: 22px; }
+.meter.live { display: flex; }
+.meter i { width: 4px; height: 5px; background: var(--sun); border-radius: 1px; transition: height 0.12s ease-out; }
+.reel.beat .meter i:nth-child(1) { height: 13px; }
+.reel.beat .meter i:nth-child(2) { height: 22px; }
+.reel.beat .meter i:nth-child(3) { height: 9px; }
+.reel.beat .meter i:nth-child(4) { height: 18px; }
+.reel.beat .meter i:nth-child(5) { height: 7px; }
+
+/* ============ 0 · leader ============ */
+.s0 { background: var(--deeper); align-items: center; }
+.lead-ring {
+  position: relative; width: 240px; height: 240px; border-radius: 50%;
+  border: 2px solid #2A3A6E; display: grid; place-items: center;
+}
+.lead-ring::before, .lead-ring::after {
+  content: ""; position: absolute; background: #2A3A6E;
+}
+.lead-ring::before { left: 50%; top: -40px; bottom: -40px; width: 1px; transform: translateX(-0.5px); }
+.lead-ring::after { top: 50%; left: -40px; right: -40px; height: 1px; transform: translateY(-0.5px); }
+.lead-n {
+  font: 700 112px/1 var(--mono); color: var(--white); font-variant-numeric: tabular-nums;
+}
+.lead-sweep {
+  position: absolute; inset: -2px; border-radius: 50%;
+  border: 2px solid var(--sun); clip-path: inset(0 0 0 50%);
+}
+.scene.on .lead-sweep { animation: spin 0.6s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.s0 .slate { margin-top: 30px; font: 500 12px/1 var(--mono); letter-spacing: 0.22em; text-transform: uppercase; color: #6B7CB8; }
+
+/* ============ 1 · deploy ============ */
+.s1 { background: var(--deep); align-items: center; }
+.term { width: 760px; border: 1px solid #2A3A6E; border-radius: 12px; background: #0C1436; overflow: hidden; }
+.term-top {
+  display: flex; align-items: center; gap: 7px; padding: 11px 14px;
+  background: #121C46; border-bottom: 1px solid #2A3A6E; font: 500 11px/1 var(--mono); color: #7F8FC6;
+}
+.term-top i { width: 9px; height: 9px; border-radius: 50%; background: #2F3F75; }
+.term-top span { margin-left: 8px; }
+.term-body { margin: 0; padding: 20px 18px 24px; font: 400 15px/2 var(--mono); }
+.term-body .ln { display: block; white-space: nowrap; overflow: hidden; color: #C6D0F2; }
+.term-body .ln b { color: var(--sun); font-weight: 600; margin-right: 8px; }
+.term-body .ok { color: #64D7A8; font-weight: 600; }
+.scene.on .l1 { animation: type 1.5s steps(34, end) 0.3s both; border-right: 2px solid var(--sun); }
+.scene.on .l2 { animation: rise 0.4s ease-out 2.0s both; }
+.scene.on .l3 { animation: rise 0.4s ease-out 2.2s both; }
+.scene.on .l4 { animation: pop 0.5s cubic-bezier(0.2, 1.3, 0.4, 1) 2.7s both; }
+@keyframes type { from { max-width: 0; } to { max-width: 36ch; } }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes pop { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: none; } }
+
+/* ============ 2 · the name ============ */
+.s2 { background: var(--navy); align-items: center; text-align: center; }
+.mark {
+  width: 116px; height: 116px; border-radius: 50%; background: var(--deep); color: var(--sun);
+  display: grid; place-items: center; font: 700 34px/1 var(--mono); letter-spacing: -0.02em;
+}
+.scene.on .mark { animation: markIn 0.85s cubic-bezier(0.2, 1.2, 0.3, 1) both; }
+@keyframes markIn { from { opacity: 0; transform: scale(0.5) rotate(-12deg); } to { opacity: 1; transform: none; } }
+.s2 h2 { margin-top: 30px; font-size: 66px; font-weight: 700; letter-spacing: -0.045em; }
+.s2 .role { margin-top: 12px; font: 500 15px/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--lite); }
+.scene.on .s2h { animation: rise 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) 0.5s both; }
+.scene.on .s2r { animation: rise 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) 0.7s both; }
+
+/* ============ 3 · the statement ============ */
+.s3 { background: var(--deep); }
+.s3 h2 { font-size: 84px; font-weight: 700; letter-spacing: -0.05em; line-height: 1.02; max-width: 16ch; }
+.s3 h2 u { text-decoration: none; position: relative; white-space: nowrap; isolation: isolate; }
+.s3 h2 u::after {
+  content: ""; position: absolute; left: -4px; right: -4px; bottom: 6px; height: 10px;
+  background: var(--sun); transform-origin: left; z-index: -1;
+}
+.scene.on.s3 h2 u::after { animation: swipe 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.9s both; }
+@keyframes swipe { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.s3 .bits { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 10px; }
+.s3 .bits span { border: 1px solid #2A3A6E; border-radius: 999px; padding: 8px 16px; font: 500 13px/1 var(--mono); color: #C6D0F2; }
+.scene.on .s3k { animation: rise 0.5s ease-out both; }
+.scene.on .s3h { animation: rise 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s both; }
+.scene.on .s3b span { animation: rise 0.45s ease-out both; }
+.scene.on .s3b span:nth-child(1) { animation-delay: 1.5s; }
+.scene.on .s3b span:nth-child(2) { animation-delay: 1.8s; }
+.scene.on .s3b span:nth-child(3) { animation-delay: 2.1s; }
+
+/* ============ 4 · the grid assembles ============ */
+.s4 { background: var(--paper); color: var(--ink); padding: 40px 56px; justify-content: center; }
+.mini { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 132px; gap: 12px; }
+.t { background: var(--white); border-radius: 18px; padding: 18px 20px; display: flex; flex-direction: column; overflow: hidden; }
+.t .lab { font: 500 10px/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
+.t-intro { grid-column: span 2; grid-row: span 2; padding: 26px 28px; }
+.t-intro .chip {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 8px;
+  background: var(--ok-soft); color: var(--ok); border-radius: 999px; padding: 6px 13px; font-size: 12.5px; font-weight: 600;
+}
+.t-intro .chip i { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+.t-intro h3 { margin-top: 18px; font-size: 40px; font-weight: 600; letter-spacing: -0.04em; line-height: 0.98; }
+.t-intro h3 em { font-style: normal; color: var(--navy); }
+.t-intro p { margin-top: 14px; font-size: 14px; line-height: 1.5; color: var(--ink-2); max-width: 40ch; }
+.t-intro .btns { margin-top: auto; display: flex; gap: 9px; }
+.t-intro .btns span { border-radius: 999px; padding: 9px 16px; font-size: 13px; font-weight: 600; background: var(--navy); color: #fff; }
+.t-intro .btns span.g { background: var(--paper); color: var(--ink); }
+.t-now { background: var(--navy); color: #fff; }
+.t-now .lab { color: var(--lite); }
+.t-now b { margin-top: auto; font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
+.t-now p { font-size: 12.5px; color: var(--lite); margin-top: 3px; }
+.t-gate { background: var(--sun); color: var(--navy); }
+.t-gate .lab { color: #5E4106; }
+.t-gate b { margin-top: auto; font-size: 34px; font-weight: 700; letter-spacing: -0.045em; line-height: 0.92; }
+.t-gate p { font-size: 12px; font-weight: 500; color: #3A2A07; margin-top: 6px; }
+.t-mig b { margin-top: auto; font-size: 26px; font-weight: 600; letter-spacing: -0.04em; color: var(--navy); }
+.t-mig p { font-size: 11.5px; color: var(--ink-2); margin-top: 5px; }
+.t-stack .chips { margin-top: auto; display: flex; flex-wrap: wrap; gap: 5px; }
+.t-stack .chips span { background: var(--paper); border-radius: 999px; padding: 4px 9px; font-size: 11px; font-weight: 500; color: #2A3144; }
+.t-shot { grid-column: span 3; padding: 0; position: relative; background: #DDE3EE; }
+.t-shot .frame { position: absolute; inset: 12px 12px auto 12px; height: 200px; overflow: hidden; border-radius: 10px; border: 1px solid var(--line); }
+.t-shot img { width: 100%; }
+.t-shot .cap {
+  position: absolute; left: 12px; bottom: 12px; display: flex; align-items: center; gap: 12px;
+  background: var(--white); border-radius: 12px; padding: 9px 14px;
+}
+.t-shot .cap b { font-size: 13px; font-weight: 600; }
+.t-shot .cap small { display: block; font-size: 11px; color: var(--ink-2); }
+.t-shot .cap .live {
+  display: inline-flex; align-items: center; gap: 6px; background: var(--ok-soft); color: var(--ok);
+  border-radius: 999px; padding: 4px 9px; font: 600 10px/1 var(--mono); text-transform: uppercase; letter-spacing: 0.06em;
+}
+.t-mail { background: var(--ink); color: #fff; }
+.t-mail .lab { color: #8A93AE; }
+.t-mail b { margin-top: auto; font-size: 19px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; }
+.t-mail .arw { margin-top: 12px; width: 34px; height: 34px; border-radius: 50%; background: var(--sun); color: var(--navy); display: grid; place-items: center; font-size: 16px; font-weight: 700; }
+/* tiles land on eighth notes: 0.3s apart */
+.scene.on .t { animation: tileIn 0.55s cubic-bezier(0.2, 1.05, 0.3, 1) both; }
+.scene.on .t:nth-child(1) { animation-delay: 0.15s; }
+.scene.on .t:nth-child(2) { animation-delay: 0.45s; }
+.scene.on .t:nth-child(3) { animation-delay: 0.75s; }
+.scene.on .t:nth-child(4) { animation-delay: 1.05s; }
+.scene.on .t:nth-child(5) { animation-delay: 1.35s; }
+.scene.on .t:nth-child(6) { animation-delay: 1.65s; }
+.scene.on .t:nth-child(7) { animation-delay: 1.95s; }
+@keyframes tileIn { from { opacity: 0; transform: translateY(26px) scale(0.97); } to { opacity: 1; transform: none; } }
+.scene.on .kb { animation: kb 6s ease-out 0.6s both; }
+@keyframes kb { from { transform: scale(1); } to { transform: scale(1.06); } }
+
+/* ============ 5 · the stripe ============ */
+.s5 { background: var(--deep); padding: 0; justify-content: center; }
+.s5 .cap-top { padding: 0 72px; }
+.s5 h2 { font-size: 54px; font-weight: 600; letter-spacing: -0.04em; margin-top: 14px; }
+.band { margin-top: 46px; background: var(--navy); overflow: hidden; }
+.track { display: flex; width: max-content; animation: slide 16s linear infinite; }
+.row { display: flex; align-items: center; gap: 26px; padding: 22px 26px 22px 0; }
+.row span {
+  display: inline-flex; align-items: center; gap: 26px;
+  font-size: 26px; font-weight: 600; letter-spacing: -0.01em; color: #fff; white-space: nowrap;
+}
+.row span::after { content: ""; width: 10px; height: 10px; background: var(--sun); transform: rotate(45deg); }
+@keyframes slide { to { transform: translateX(-50%); } }
+.s5 .foot { padding: 34px 72px 0; font: 500 13px/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--lite); }
+
+/* ============ 6 · three systems ============ */
+.s6 { background: var(--paper); color: var(--ink); padding: 44px 56px; }
+.s6 .lead { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; }
+.s6 h2 { font-size: 34px; font-weight: 600; letter-spacing: -0.035em; color: var(--ink); }
+.s6 .lead .n { font: 500 12px/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
+.cards { margin-top: 26px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.c { background: var(--white); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
+.c .shot { height: 168px; overflow: hidden; }
+.c img { width: 100%; }
+.c .body { padding: 16px 18px 20px; display: flex; flex-direction: column; flex: 1; }
+.c h3 { font-size: 17px; font-weight: 600; letter-spacing: -0.02em; }
+.c p { margin-top: 6px; font-size: 13px; line-height: 1.45; color: var(--ink-2); }
+.c .metric { margin-top: auto; padding-top: 14px; }
+.c .metric b { display: block; font-size: 30px; font-weight: 700; letter-spacing: -0.04em; color: var(--navy); font-variant-numeric: tabular-nums; }
+.c .metric span { display: block; margin-top: 2px; font: 500 10px/1.3 var(--mono); text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink-3); }
+/* arrive, then each takes its turn on the downbeat — one animation list per card */
+.scene.on .c1 { animation: tileIn 0.55s cubic-bezier(0.2, 1.05, 0.3, 1) 0.15s both, lift 1.8s ease-in-out 1.2s both; }
+.scene.on .c2 { animation: tileIn 0.55s cubic-bezier(0.2, 1.05, 0.3, 1) 0.45s both, lift 1.8s ease-in-out 3.0s both; }
+.scene.on .c3 { animation: tileIn 0.55s cubic-bezier(0.2, 1.05, 0.3, 1) 0.75s both, lift 1.8s ease-in-out 4.8s both; }
+@keyframes lift {
+  0% { transform: none; }
+  22%, 78% { transform: translateY(-14px); }
+  100% { transform: none; }
+}
+
+/* ============ 7 · the counter ============ */
+.s7 { background: var(--deep); align-items: center; text-align: center; }
+.s7 .odo { font: 700 96px/1 var(--mono); letter-spacing: -0.02em; color: var(--white); font-variant-numeric: tabular-nums; }
+.s7 .odo em { font-style: normal; color: var(--sun); }
+.s7 h2 { margin-top: 26px; font-size: 34px; font-weight: 600; letter-spacing: -0.035em; }
+.s7 p { margin-top: 12px; font: 500 13px/1.6 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--lite); }
+.scene.on .s7o { animation: pop 0.5s cubic-bezier(0.2, 1.3, 0.4, 1) 0.2s both; }
+.scene.on .s7h { animation: rise 0.55s ease-out 0.9s both; }
+.scene.on .s7p { animation: rise 0.55s ease-out 1.1s both; }
+
+/* ============ 8 · live now ============ */
+.s8 { background: var(--navy); }
+.s8 h2 { font-size: 92px; font-weight: 700; letter-spacing: -0.05em; line-height: 0.98; }
+.s8 .url {
+  margin-top: 26px; display: inline-flex; align-items: center; gap: 12px; align-self: flex-start;
+  border-bottom: 4px solid var(--sun); padding-bottom: 8px;
+  font: 500 27px/1 var(--mono); letter-spacing: -0.01em; color: #fff;
+}
+.s8 .meta { margin-top: 42px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; }
+.s8 .meta span { display: inline-flex; align-items: center; gap: 9px; font: 500 14px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--lite); }
+.s8 .meta i { width: 9px; height: 9px; border-radius: 50%; background: #64D7A8; }
+.s8 .sig { position: absolute; right: 72px; bottom: 64px; display: flex; align-items: center; gap: 14px; }
+.s8 .sig .mk { width: 54px; height: 54px; border-radius: 50%; background: var(--deep); color: var(--sun); display: grid; place-items: center; font: 700 17px/1 var(--mono); }
+.s8 .sig .who { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+.s8 .sig .who small { display: block; font: 400 11px/1.5 var(--mono); color: var(--lite); text-transform: uppercase; letter-spacing: 0.1em; }
+.scene.on .s8k { animation: rise 0.5s ease-out 0.1s both; }
+.scene.on .s8h { animation: pop 0.6s cubic-bezier(0.2, 1.25, 0.4, 1) 0.25s both; }
+.scene.on .s8u { animation: rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.7s both; }
+.scene.on .s8m { animation: rise 0.55s ease-out 1.0s both; }
+.scene.on .s8s { animation: rise 0.55s ease-out 1.25s both; }
+
+/* ---------- controls ---------- */
+.bar { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  border: 1px solid #2A3A6E; border-radius: 999px; background: #121C46; color: #fff;
+  padding: 9px 18px; font-size: 14px; font-weight: 600;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.btn:hover { background: var(--navy-2); border-color: #3B4E96; }
+.btn.key { background: var(--sun); border-color: var(--sun); color: var(--ink); }
+.btn.key:hover { background: #E3A32C; border-color: #E3A32C; }
+.btn .ic { font-size: 15px; }
+.prog { flex: 1 1 240px; height: 6px; border-radius: 999px; background: #1B2653; overflow: hidden; min-width: 160px; }
+.prog i { display: block; height: 100%; width: 0; background: var(--sun); border-radius: 999px; }
+.time { font: 500 12px/1 var(--mono); color: var(--lite); font-variant-numeric: tabular-nums; }
+
+.chips { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 7px; }
+.chip-s {
+  border: 1px solid #22305F; border-radius: 999px; background: transparent; color: #93A2D6;
+  padding: 6px 13px; font: 500 11.5px/1 var(--mono); letter-spacing: 0.05em;
+  transition: color 0.15s, border-color 0.15s, background-color 0.15s;
+}
+.chip-s:hover { color: #fff; border-color: #3B4E96; }
+.chip-s.on { background: var(--white); border-color: var(--white); color: var(--ink); }
+
+.note { margin-top: 22px; font-size: 14px; line-height: 1.6; color: #93A2D6; max-width: 72ch; }
+.note b { color: #fff; font-weight: 600; }
+.note a { color: var(--sun); }
+
+@media (max-width: 560px) {
+  .bar { gap: 10px; }
+  .btn { padding: 8px 14px; font-size: 13px; }
+}
+
+/* reduced motion: nothing moves, nothing autoplays; step the scenes by hand */
+@media (prefers-reduced-motion: reduce) {
+  .scene, .scene.on { transition: none; }
+  .scene.on *, .track, .wipe.go { animation: none !important; }
+  .meter i { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="head">
+    <h1>Portfolio, relaunched</h1>
+    <span class="sub">41 seconds · sound optional</span>
+  </header>
+
+  <div class="stage" id="stage">
+    <div class="reel" id="reel">
+
+      <!-- 0 · leader -->
+      <section class="scene s0 on" id="sc0" aria-label="Countdown leader">
+        <div class="lead-ring">
+          <span class="lead-sweep" aria-hidden="true"></span>
+          <span class="lead-n" id="leadN">3</span>
+        </div>
+        <p class="slate">Nanu Banshival · Portfolio · Reel 01</p>
+      </section>
+
+      <!-- 1 · deploy -->
+      <section class="scene s1" id="sc1" aria-label="Scene 1: the deploy">
+        <div class="term">
+          <div class="term-top"><i></i><i></i><i></i><span>bash — portfolio</span></div>
+          <pre class="term-body"><span class="ln l1"><b>$</b>git push origin master-modern-UI</span><span class="ln l2">To github.com/CodeScribe01/portfolio.git</span><span class="ln l3">   0e22a67..755873f  master-modern-UI -&gt; master-modern-UI</span><span class="ln l4 ok">✔ Deploy to GitHub Pages — success</span></pre>
+        </div>
+      </section>
+
+      <!-- 2 · the name -->
+      <section class="scene s2" id="sc2" aria-label="Scene 2: Nanu Banshival">
+        <div class="mark" aria-hidden="true">NB</div>
+        <h2 class="s2h">Nanu Banshival</h2>
+        <p class="role s2r">Software Engineer</p>
+      </section>
+
+      <!-- 3 · the statement -->
+      <section class="scene s3" id="sc3" aria-label="Scene 3: the portfolio, rebuilt">
+        <p class="kicker s3k">September 2026</p>
+        <h2 class="s3h">The portfolio, <u>rebuilt</u>.</h2>
+        <div class="bits s3b">
+          <span>Bento grid</span>
+          <span>Instrument Sans</span>
+          <span>One moving stripe</span>
+        </div>
+      </section>
+
+      <!-- 4 · the grid assembles -->
+      <section class="scene s4" id="sc4" aria-label="Scene 4: the home page grid">
+        <div class="mini">
+          <div class="t t-intro">
+            <span class="chip"><i></i> Open to full-time roles</span>
+            <h3>Systems that move <em>real work through.</em></h3>
+            <p>Service desks, multi-tenant POS/ERP, vendor onboarding. ASP.NET Core and SQL Server underneath, Angular on top.</p>
+            <div class="btns"><span>See the work →</span><span class="g">Download résumé</span></div>
+          </div>
+          <div class="t t-now">
+            <span class="lab">Currently</span>
+            <b>Software Engineer</b>
+            <p>DBLB Tech · Remote</p>
+          </div>
+          <div class="t t-gate">
+            <span class="lab">Exam</span>
+            <b>GATE<br>2026</b>
+            <p>Qualified — Computer Science &amp; IT</p>
+          </div>
+          <div class="t t-mig">
+            <span class="lab">Migration</span>
+            <b>.NET 4.8 → 10</b>
+            <p>Five projects moved, no API contract changes</p>
+          </div>
+          <div class="t t-stack">
+            <span class="lab">Daily stack</span>
+            <div class="chips"><span>ASP.NET Core</span><span>C#</span><span>Angular</span><span>SQL Server</span><span>EF Core</span></div>
+          </div>
+          <div class="t t-shot">
+            <div class="frame"><img class="kb" src="../public/work/ticketdesk/dashboard.png" alt="TicketDesk admin dashboard"></div>
+            <div class="cap">
+              <div><b>TicketDesk</b><small>Service-desk &amp; AMC platform</small></div>
+              <span class="live">In production</span>
+            </div>
+          </div>
+          <div class="t t-mail">
+            <span class="lab">Contact</span>
+            <b>Hiring? Email is fastest.</b>
+            <span class="arw" aria-hidden="true">→</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5 · the stripe -->
+      <section class="scene s5" id="sc5" aria-label="Scene 5: the moving stripe">
+        <div class="cap-top">
+          <p class="kicker">The one thing that moves</p>
+          <h2>Everything I build with, on a loop.</h2>
+        </div>
+        <div class="band" aria-hidden="true">
+          <div class="track">
+            <div class="row"><span>ASP.NET Core</span><span>C#</span><span>Angular</span><span>SQL Server</span><span>EF Core</span><span>Azure DevOps</span><span>Microsoft Graph</span></div>
+            <div class="row"><span>ASP.NET Core</span><span>C#</span><span>Angular</span><span>SQL Server</span><span>EF Core</span><span>Azure DevOps</span><span>Microsoft Graph</span></div>
+          </div>
+        </div>
+        <p class="foot">Pauses on hover · stands still under reduced motion</p>
+      </section>
+
+      <!-- 6 · three systems -->
+      <section class="scene s6" id="sc6" aria-label="Scene 6: three systems in production">
+        <div class="lead">
+          <h2>Three systems running against live data.</h2>
+          <span class="n">Six in total</span>
+        </div>
+        <div class="cards">
+          <article class="c c1">
+            <div class="shot"><img class="kb" src="../public/work/ticketdesk/dashboard.png" alt="TicketDesk admin dashboard"></div>
+            <div class="body">
+              <h3>TicketDesk</h3>
+              <p>Ticket lifecycle, AMC contracts, Tally ERP sync and a field-agent API.</p>
+              <div class="metric"><b>17</b><span>Field-agent API endpoints</span></div>
+            </div>
+          </article>
+          <article class="c c2">
+            <div class="shot"><img class="kb" src="../public/work/pos-erp/shipment.png" alt="Warehouse shipment with invoice coverage"></div>
+            <div class="body">
+              <h3>Multi-tenant POS / ERP</h3>
+              <p>Shipment to invoice, single-deduction stock logic, FEFO batch picking.</p>
+              <div class="metric"><b>3 → 1</b><span>Invoice load round-trips</span></div>
+            </div>
+          </article>
+          <article class="c c3">
+            <div class="shot"><img class="kb" src="../public/work/wms-migration/picking-menu.png" alt="Warehouse picking menu running on .NET 10"></div>
+            <div class="body">
+              <h3>.NET 10 migration</h3>
+              <p>A live warehouse system re-platformed with every business rule intact.</p>
+              <div class="metric"><b>0</b><span>API contract changes</span></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 7 · the counter -->
+      <section class="scene s7" id="sc7" aria-label="Scene 7: the visit counter">
+        <p class="kicker">New in the footer</p>
+        <div class="odo s7o" id="odo">00<em>1</em></div>
+        <h2 class="s7h">It counts who stops by.</h2>
+        <p class="s7p">One per visit · no cookies · hidden in the footer</p>
+      </section>
+
+      <!-- 8 · live now -->
+      <section class="scene s8" id="sc8" aria-label="Scene 8: live now">
+        <p class="kicker s8k">Deployed from master-modern-UI</p>
+        <h2 class="s8h">Live now.</h2>
+        <span class="url s8u">codescribe01.github.io/portfolio</span>
+        <div class="meta s8m">
+          <span><i></i> Open to full-time roles</span>
+          <span>nanubanshival@gmail.com</span>
+        </div>
+        <div class="sig s8s">
+          <span class="mk" aria-hidden="true">NB</span>
+          <span class="who">Nanu Banshival<small>Bharatpur, India</small></span>
+        </div>
+      </section>
+
+      <div class="wipe" id="wipe" aria-hidden="true"></div>
+      <div class="hud" aria-hidden="true">
+        <span class="meter" id="meter"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="tc" id="tc">00:00:00</span>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="bar">
+    <button class="btn key" id="sound" type="button"><span class="ic">♪</span> Sound on</button>
+    <button class="btn" id="play" type="button">Pause</button>
+    <button class="btn" id="replay" type="button">Replay</button>
+    <span class="prog" id="prog" role="progressbar" aria-label="Film progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="fill"></i></span>
+    <span class="time" id="time">0:00 / 0:41</span>
+  </div>
+
+  <div class="chips" id="chips"></div>
+
+  <p class="note" id="note">
+    The score is generated in the browser as it plays — there's no audio file, which is why it needs
+    that first click. <b>M</b> toggles sound, <b>Space</b> pauses, <b>R</b> replays, and the chips jump to any scene.
+    Everything in the film is really on the site: <a href="https://codescribe01.github.io/portfolio/" target="_blank" rel="noopener">codescribe01.github.io/portfolio</a>
+  </p>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ======================= transport ======================= */
+  var BPM = 100, BEAT = 60 / BPM, BAR = BEAT * 4;
+  var SCENES = [
+    { label: 'Leader', bars: 1 },
+    { label: 'Deploy', bars: 2 },
+    { label: 'Name', bars: 1.5 },
+    { label: 'Rebuilt', bars: 1.5 },
+    { label: 'The grid', bars: 2.5 },
+    { label: 'The stripe', bars: 1.5 },
+    { label: 'Three systems', bars: 3 },
+    { label: 'The counter', bars: 1.5 },
+    { label: 'Live now', bars: 2.5 }
+  ];
+  var starts = [], total = 0;
+  SCENES.forEach(function (s) { starts.push(total); total += s.bars * BAR; });
+
+  var reel = document.getElementById('reel');
+  var stage = document.getElementById('stage');
+  var scenes = SCENES.map(function (_, i) { return document.getElementById('sc' + i); });
+  var playBtn = document.getElementById('play');
+  var replayBtn = document.getElementById('replay');
+  var soundBtn = document.getElementById('sound');
+  var fill = document.getElementById('fill');
+  var prog = document.getElementById('prog');
+  var timeEl = document.getElementById('time');
+  var chipWrap = document.getElementById('chips');
+  var note = document.getElementById('note');
+  var odo = document.getElementById('odo');
+  var leadN = document.getElementById('leadN');
+  var wipe = document.getElementById('wipe');
+  var meter = document.getElementById('meter');
+  var tc = document.getElementById('tc');
+
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* the reel is authored at 1280x720 and scaled to whatever width the stage has */
+  function fit() { reel.style.setProperty('--s', stage.clientWidth / 1280); }
+  if ('ResizeObserver' in window) { new ResizeObserver(fit).observe(stage); } else { window.addEventListener('resize', fit); }
+  fit();
+
+  var chips = SCENES.map(function (s, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip-s';
+    b.textContent = (i + 1) + ' · ' + s.label;
+    b.addEventListener('click', function () { seek(starts[i]); });
+    chipWrap.appendChild(b);
+    return b;
+  });
+
+  /* ======================= the score =======================
+     Small synth voices, scheduled ahead on the audio clock. Nothing is
+     loaded from disk or the network. */
+  var ctx = null, master = null, drums = null, delaySend = null, noiseBuf = null;
+  var voices = [], soundOn = false;
+
+  function initAudio() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    ctx = new AC();
+
+    master = ctx.createGain();
+    master.gain.value = 0.85;
+    var comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -14;
+    comp.ratio.value = 8;
+    master.connect(comp);
+    comp.connect(ctx.destination);
+
+    drums = ctx.createGain();
+    drums.gain.value = 0.9;
+    drums.connect(master);
+
+    var dly = ctx.createDelay(1);
+    dly.delayTime.value = BEAT * 0.75;
+    var fb = ctx.createGain();
+    fb.gain.value = 0.3;
+    dly.connect(fb); fb.connect(dly);
+    var wet = ctx.createGain();
+    wet.gain.value = 0.35;
+    dly.connect(wet); wet.connect(master);
+    delaySend = dly;
+
+    noiseBuf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.6), ctx.sampleRate);
+    var data = noiseBuf.getChannelData(0);
+    for (var i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+    return true;
+  }
+
+  function keep(node) { voices.push(node); }
+  function stopAll() {
+    voices.forEach(function (n) { try { n.stop(0); } catch (e) { /* already done */ } });
+    voices = [];
+  }
+
+  function kick(t, gain) {
+    var o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(140, t);
+    o.frequency.exponentialRampToValueAtTime(45, t + 0.13);
+    g.gain.setValueAtTime(gain || 0.95, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.26);
+    o.connect(g); g.connect(drums);
+    o.start(t); o.stop(t + 0.3); keep(o);
+  }
+
+  function noiseHit(t, hz, type, dur, gain) {
+    var s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    s.buffer = noiseBuf;
+    f.type = type; f.frequency.value = hz;
+    g.gain.setValueAtTime(gain, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    s.connect(f); f.connect(g); g.connect(drums);
+    s.start(t); s.stop(t + dur + 0.05); keep(s);
+  }
+  function hat(t, v) { noiseHit(t, 7800, 'highpass', 0.05, v || 0.16); }
+  function snare(t) { noiseHit(t, 1900, 'bandpass', 0.18, 0.4); }
+  function crash(t) { noiseHit(t, 5200, 'highpass', 1.6, 0.34); }
+
+  function bass(t, freq, dur) {
+    var o = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    o.type = 'sawtooth'; o.frequency.value = freq;
+    f.type = 'lowpass'; f.frequency.value = 340; f.Q.value = 6;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.5, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    o.connect(f); f.connect(g); g.connect(master);
+    o.start(t); o.stop(t + dur + 0.05); keep(o);
+  }
+
+  function pluck(t, freq, v) {
+    var o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'triangle'; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(v || 0.3, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.42);
+    o.connect(g); g.connect(master); g.connect(delaySend);
+    o.start(t); o.stop(t + 0.5); keep(o);
+  }
+
+  function pad(t, freqs, dur, v) {
+    freqs.forEach(function (fr) {
+      [-5, 5].forEach(function (cents) {
+        var o = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+        o.type = 'sawtooth'; o.frequency.value = fr; o.detune.value = cents;
+        f.type = 'lowpass'; f.frequency.value = 1500;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.linearRampToValueAtTime((v || 0.05), t + dur * 0.35);
+        g.gain.linearRampToValueAtTime(0.0001, t + dur);
+        o.connect(f); f.connect(g); g.connect(master);
+        o.start(t); o.stop(t + dur + 0.05); keep(o);
+      });
+    });
+  }
+
+  function riser(t, dur) {
+    var s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    s.buffer = noiseBuf; s.loop = true;
+    f.type = 'bandpass'; f.Q.value = 3;
+    f.frequency.setValueAtTime(400, t);
+    f.frequency.exponentialRampToValueAtTime(6000, t + dur);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(0.2, t + dur * 0.8);
+    g.gain.linearRampToValueAtTime(0.0001, t + dur);
+    s.connect(f); f.connect(g); g.connect(master);
+    s.start(t); s.stop(t + dur + 0.05); keep(s);
+  }
+
+  /* A minor: the bass root and the three notes each bar sits on */
+  var CH = {
+    Am: { root: 110.00, notes: [220.00, 261.63, 329.63] },
+    F:  { root: 87.31,  notes: [174.61, 220.00, 261.63] },
+    C:  { root: 130.81, notes: [196.00, 261.63, 329.63] },
+    G:  { root: 98.00,  notes: [196.00, 246.94, 293.66] }
+  };
+  var PROG = ['Am', 'Am', 'Am', 'Am', 'F', 'F', 'C', 'C', 'G', 'Am', 'F', 'C', 'G', 'Am', 'F', 'G', 'Am'];
+
+  /* section boundaries in seconds, from the scene timeline */
+  var T_DEPLOY = starts[1], T_NAME = starts[2], T_WORD = starts[3], T_GRID = starts[4],
+      T_STRIPE = starts[5], T_SYS = starts[6], T_COUNT = starts[7], T_LIVE = starts[8];
+
+  var EV = [];
+  function at(t, fn) { EV.push({ t: t, f: fn }); }
+
+  (function compose() {
+    var bars = Math.round(total / BAR), b, i, t;
+
+    /* pads under the whole film */
+    for (b = 0; b < bars; b++) {
+      t = b * BAR;
+      var ch = CH[PROG[Math.min(b, PROG.length - 1)]];
+      (function (tt, cc, bb) {
+        at(tt, function (w) { pad(w, cc.notes, BAR * 1.1, bb < 1 ? 0.03 : 0.055); });
+      })(t, ch, b);
+    }
+
+    /* leader: one tick a beat, the last one accented */
+    for (i = 0; i < 4; i++) {
+      (function (tt, last) {
+        at(tt, function (w) { hat(w, last ? 0.3 : 0.16); if (last) pluck(w, 440, 0.18); });
+      })(i * BEAT, i === 3);
+    }
+
+    /* everything else, beat by beat */
+    var beats = Math.round(total / BEAT);
+    for (i = 4; i < beats; i++) {
+      t = i * BEAT;
+      var inBar = i % 4;
+      var barIdx = Math.floor(t / BAR);
+      var chord = CH[PROG[Math.min(barIdx, PROG.length - 1)]];
+
+      var drumsOn = (t >= T_WORD && t < T_COUNT) || t >= T_LIVE;
+      var bassOn = (t >= T_NAME && t < T_COUNT) || t >= T_LIVE;
+      var arpOn = (t >= T_WORD && t < T_COUNT) || t >= T_LIVE;
+      var softHats = t >= T_DEPLOY && t < T_WORD;
+
+      (function (tt, inB, ch, dOn, bOn, aOn, sHats, idx) {
+        at(tt, function (w) {
+          if (dOn) {
+            if (inB === 0 || inB === 2) kick(w, inB === 0 ? 1 : 0.8);
+            if (inB === 1 || inB === 3) snare(w);
+            hat(w, 0.14);
+            hat(w + BEAT / 2, 0.09);
+          } else if (sHats) {
+            if (inB === 0) kick(w, 0.5);
+            hat(w, 0.07);
+          }
+          if (bOn && (inB === 0 || inB === 2)) bass(w, ch.root, inB === 0 ? BEAT * 1.6 : BEAT * 1.1);
+          if (aOn) {
+            pluck(w, ch.notes[idx % 3], 0.16);
+            pluck(w + BEAT / 2, ch.notes[(idx + 2) % 3] * 2, 0.1);
+          }
+        });
+      })(t, inBar, chord, drumsOn, bassOn, arpOn, softHats, i);
+    }
+
+    /* accents that land with what's on screen */
+    at(T_DEPLOY + 2.7, function (w) { pluck(w, 659.25, 0.34); });          // the green success line
+    at(T_NAME, function (w) { crash(w); kick(w, 1); });                     // the monogram lands
+    at(T_WORD + 0.9, function (w) { pluck(w, 880, 0.3); });                 // the saffron swipe
+    for (i = 0; i < 7; i++) {                                               // one note per tile
+      (function (n) {
+        at(T_GRID + 0.15 + n * 0.3, function (w) { pluck(w, [523.25, 587.33, 659.25, 783.99, 880, 987.77, 1046.5][n], 0.26); });
+      })(i);
+    }
+    at(T_STRIPE - 0.6, function (w) { riser(w, 0.6); });                    // into the stripe
+    at(T_STRIPE, function (w) { crash(w); });
+    [1.2, 3.0, 4.8].forEach(function (off, n) {                             // each card's turn
+      at(T_SYS + off, function (w) { pluck(w, [523.25, 659.25, 783.99][n], 0.3); });
+    });
+    for (i = 0; i < 5; i++) {                                               // the odometer digits
+      (function (n) { at(T_COUNT + 0.2 + n * 0.14, function (w) { pluck(w, 1174.66, 0.14); }); })(i);
+    }
+    at(T_LIVE, function (w) { crash(w); kick(w, 1); pad(w, CH.Am.notes, BAR * 2.4, 0.07); });
+    at(total - 0.9, function (w) { crash(w); pad(w, [110, 220, 329.63], 2.6, 0.08); });
+  })();
+
+  function scheduleFrom(sec) {
+    stopAll();
+    var base = ctx.currentTime + 0.06 - sec;
+    EV.forEach(function (e) { if (e.t >= sec - 0.02 && e.t <= total) e.f(base + e.t); });
+  }
+
+  function soundToggle() {
+    if (!soundOn) {
+      if (!ctx && !initAudio()) { soundBtn.textContent = 'No audio support'; return; }
+      ctx.resume();
+      soundOn = true;
+      soundBtn.innerHTML = '<span class="ic">✕</span> Mute';
+      meter.classList.add('live');
+      if (elapsed >= total) { seek(0); play(); } else { scheduleFrom(elapsed); if (!playing) ctx.suspend(); }
+    } else {
+      soundOn = false;
+      stopAll();
+      ctx.suspend();
+      soundBtn.innerHTML = '<span class="ic">♪</span> Sound on';
+      meter.classList.remove('live');
+    }
+  }
+
+  /* ======================= scenes ======================= */
+  var current = -1;
+  function show(i) {
+    if (i === current) return;
+    var first = current === -1;
+    current = i;
+    scenes.forEach(function (el, j) { el.classList.toggle('on', j === i); });
+    chips.forEach(function (c, j) { c.classList.toggle('on', j === i); });
+    if (!first && !reduce) {
+      wipe.classList.remove('go');
+      void wipe.offsetWidth;
+      wipe.classList.add('go');
+    }
+    if (i === 7) countUp();
+  }
+
+  /* the counter scene rolls to 001, which is where the real one starts */
+  function countUp() {
+    if (reduce) { odo.innerHTML = '00<em>1</em>'; return; }
+    var steps = ['00<em>0</em>', '00<em>7</em>', '00<em>3</em>', '00<em>9</em>', '00<em>1</em>'];
+    var k = 0;
+    (function tick() {
+      odo.innerHTML = steps[k];
+      if (++k < steps.length) setTimeout(tick, 140);
+    })();
+  }
+
+  function clock(t) {
+    var s = Math.max(0, Math.round(t));
+    return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  }
+  function timecode(t) {
+    var s = Math.floor(t), f = Math.floor((t - s) * 25);
+    return '00:' + String(s).padStart(2, '0') + ':' + String(f).padStart(2, '0');
+  }
+
+  var elapsed = 0, last = null, playing = false, raf = 0, beatAt = -1, beatOff = 0;
+
+  function render() {
+    var i = 0;
+    while (i < SCENES.length - 1 && elapsed >= starts[i + 1]) i++;
+    show(i);
+
+    if (i === 0) leadN.textContent = String(Math.max(1, 3 - Math.floor(elapsed / BEAT)));
+
+    var beat = Math.floor(elapsed / BEAT);
+    if (beat !== beatAt) {
+      beatAt = beat;
+      if (!reduce) {
+        reel.classList.add('beat');
+        clearTimeout(beatOff);
+        beatOff = setTimeout(function () { reel.classList.remove('beat'); }, 110);
+      }
+    }
+
+    var pct = Math.min(100, (elapsed / total) * 100);
+    fill.style.width = pct + '%';
+    prog.setAttribute('aria-valuenow', Math.round(pct));
+    timeEl.textContent = clock(elapsed) + ' / ' + clock(total);
+    tc.textContent = timecode(elapsed);
+  }
+
+  function frame(now) {
+    if (!playing) return;
+    if (last === null) last = now;
+    elapsed += (now - last) / 1000;
+    last = now;
+    if (elapsed >= total) { elapsed = total; render(); pause(true); return; }
+    render();
+    raf = requestAnimationFrame(frame);
+  }
+
+  function play() {
+    if (playing) return;
+    if (elapsed >= total) { elapsed = 0; if (soundOn && ctx) scheduleFrom(0); }
+    playing = true;
+    last = null;
+    playBtn.textContent = 'Pause';
+    if (soundOn && ctx) ctx.resume();
+    raf = requestAnimationFrame(frame);
+  }
+
+  function pause(ended) {
+    playing = false;
+    cancelAnimationFrame(raf);
+    playBtn.textContent = ended ? 'Play again' : 'Play';
+    if (ctx) { if (ended) stopAll(); else ctx.suspend(); }
+  }
+
+  function seek(t) {
+    elapsed = Math.min(total, Math.max(0, t));
+    current = -1;                 // re-enter the scene so its animations restart
+    beatAt = -1;
+    render();
+    if (soundOn && ctx) { scheduleFrom(elapsed); if (!playing) ctx.suspend(); }
+  }
+
+  playBtn.addEventListener('click', function () { playing ? pause(false) : play(); });
+  replayBtn.addEventListener('click', function () { seek(0); play(); });
+  soundBtn.addEventListener('click', soundToggle);
+
+  document.addEventListener('keydown', function (e) {
+    if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    if (e.code === 'Space') { e.preventDefault(); playing ? pause(false) : play(); }
+    if (e.key === 'r' || e.key === 'R') { seek(0); play(); }
+    if (e.key === 'm' || e.key === 'M') soundToggle();
+  });
+
+  render();
+
+  if (reduce) {
+    pause(false);
+    playBtn.textContent = 'Play';
+    note.innerHTML = 'Your system asks for reduced motion, so the film is paused and still. Step through it with ' +
+      'the chips above, or press <b>Play</b> to run the timing without movement. <b>Sound on</b> still works.';
+  } else {
+    play();
+  }
+})();
+</script>
+</body>
+</html>

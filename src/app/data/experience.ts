@@ -19,11 +19,12 @@ export const ROLES: Role[] = [
     employmentType: 'Full-time',
     workMode: 'Remote',
     location: 'Gurugram, Haryana',
-    period: 'Mar 2026 — Present',
+    period: 'Dec 2025 — Present',
     current: true,
     blurb:
       'Development, integration and production troubleshooting across a service-desk platform, a live ' +
-      'multi-tenant POS/ERP, and a framework migration — much of it driven by issues customers reported.',
+      'multi-tenant POS/ERP, and a framework migration — much of it driven by issues customers reported, ' +
+      'on top of the enterprise CRM, ERP, warehouse and POS systems the company runs on.',
     points: [
       'Led major aspects of development on TicketDesk, a service-desk and AMC platform (ASP.NET Core 8, EF Core, SQL Server) — 100+ commits over 3 months, deployed continuously via Azure DevOps CI/CD.',
       'Architected its Tally ERP integration API with idempotent SyncId-based upsert endpoints for products, customers and contracts, eliminating manual double-entry between ERP and platform.',
@@ -32,20 +33,7 @@ export const ROLES: Role[] = [
       'Corrected inventory semantics across Sales Orders, Invoices and Returns — enabling back-orders and standardising FEFO batch picking — and cut a 3-round-trip invoice load to ~1 by parallelizing fetches and removing N+1 queries.',
       'Embedded TicketDesk into the live POS/ERP as a tenant-scoped module on a two-DbContext architecture, adding an email → ticket → lead → quotation pipeline and a tokenized customer approval portal without breaking existing POS/CRM flows.',
       'Migrated a production Warehouse Management System from .NET Framework 4.8 to .NET 10 across 5 projects, preserving all business logic and API contracts, and root-caused silent camelCase serialization and HtmlEncoder regressions.',
-    ],
-  },
-  {
-    title: 'Software Engineer Intern',
-    org: 'DBLB Tech',
-    employmentType: 'Internship',
-    workMode: 'Remote',
-    location: 'Gurugram, Haryana',
-    period: 'Dec 2025 — Mar 2026',
-    current: false,
-    points: [
-      'Worked with developed integrations around enterprise business systems, including Microsoft Dynamics 365 CRM, Tally ERP, WMS (Warehouse Management System), OFS (Order Fulfillment System), and POS (Point of Sale).',
-      'Gained hands-on experience understanding CRM, ERP, warehouse, order fulfillment, and retail/POS workflows and their integration with custom applications.',
-      'Worked with enterprise data flows, APIs, business processes, and system-to-system integrations across these platforms.',
+      'Worked hands-on with the enterprise systems behind this work — Microsoft Dynamics 365 CRM, Tally ERP, WMS (Warehouse Management System), OFS (Order Fulfillment System) and POS — and the data flows, APIs and business processes that connect them to custom applications.',
     ],
   },
   {

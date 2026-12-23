@@ -1,5 +1,8 @@
 export type ProjectStatus = 'production' | 'building' | 'shipped' | 'personal';
 
+/** who the work was for — drives the Work page filters */
+export type ProjectContext = 'Client work' | 'Group project' | 'Personal project';
+
 export interface LifecycleStep {
   label: string;
   done: boolean;
@@ -18,7 +21,7 @@ export interface Metric {
 export interface Project {
   slug: string;
   name: string;
-  context: string;
+  context: ProjectContext;
   org?: string;
   period: string;
   status: ProjectStatus;
@@ -182,6 +185,41 @@ export const PROJECTS: Project[] = [
       { src: 'work/integration/approval.png', caption: 'Tokenized approval portal, per-line approve/reject' },
       { src: 'work/integration/tkt-view.png', caption: 'AG-Grid list view — workflow and commercial status' },
     ],
+  },
+  {
+    slug: 'mandelx',
+    name: 'MandelX — Multi-Tenant SaaS ERP',
+    context: 'Group project',
+    period: 'May — Nov 2026',
+    status: 'production',
+    featured: true,
+    summary:
+      'A live multi-tenant ERP for Indian small businesses, built with a small team. I designed and ' +
+      'shipped its entire purchase side — purchase order to supplier payment, with real double-entry ' +
+      'accounting underneath — and the access-control layer that decides what every company and user ' +
+      'can touch.',
+    highlights: [
+      'Designed and shipped the entire purchase module — suppliers, purchase orders, goods receipts, purchase invoices, supplier payments, payables and printable supplier statements — API, Angular UI and tests, now running in production.',
+      'Built real accounting into it: every purchase invoice posts one balanced double-entry voucher (Purchases, Input CGST/SGST/IGST and cess, round-off, supplier ledger), the ledger refuses anything that does not balance, and a cancel posts the exact reversal. Payments auto-settle the oldest bills first and carry any surplus as an advance.',
+      'Engineered the platform-wide access ceiling: the Super Admin caps what each company can use, enforced where permissions are calculated, so a revoke lands instantly for every user, the owner included. Closed a hole that let a tenants:write API key reset the Super Admin\'s own password, and added a test that catches any tenant API shipped without a permission check.',
+      'Rebuilt the customer master with GST-grade validation — GSTIN check character, state and PAN cross-checks — saving the customer, its addresses and Bill-to / Ship-to mappings atomically, so a rejected save writes nothing, not even a customer code.',
+      'Raised the polish of the whole product: skeleton loaders across the portal and admin that dissolve into real content, four themes that paint before the app boots with no white flash, searchable dropdowns app-wide, and failed loads that offer a retry instead of a misleading empty list.',
+    ],
+    metrics: [
+      { value: '100%', label: 'Tenant APIs permission-checked' },
+      { value: '0', label: 'Unbalanced vouchers the ledger accepts' },
+      { value: 'Instant', label: 'Revoke, across every user' },
+    ],
+    stack: ['Angular 21', 'ASP.NET Core 9', 'EF Core 9', 'SQL Server', 'Angular Material', 'xUnit'],
+    lifecycle: [
+      { label: 'Order', done: true },
+      { label: 'Received', done: true },
+      { label: 'Invoiced', done: true },
+      { label: 'Paid', done: true },
+    ],
+    shots: [
+      { src: 'work/MandelX/dashboard.png', caption: 'Workspace dashboard in the Warm light theme — sales, orders, receivables and stock at a glance' },
+      { src: 'work/MandelX/appearance.png', caption: 'Appearance settings: the workspace look, plus a personal theme pick that overrides it' },    ],
   },
   {
     slug: 'vendor-onboarding',

@@ -42,7 +42,15 @@ export const SKILL_GROUPS: SkillGroup[] = [
     ],
   },
   {
-    title: 'Tools & CI/CD',
-    items: ['Azure DevOps', 'Git', 'GitHub', 'Visual Studio', 'Production debugging', 'Root-cause analysis'],
+    title: 'Deployment & Hosting',
+    items: [
+      'Azure DevOps',
+      'IIS',
+      'Git',
+      'GitHub',
+      'Visual Studio',
+      'Production debugging',
+      'Root-cause analysis',
+    ],
   },
 ];

@@ -1,0 +1,938 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nanu's Portfolio Lookbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Source+Sans+3:wght@400;600;700&family=Source+Code+Pro:wght@500;600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Archivo:wdth,wght@100..125,400..800&family=Martian+Mono:wght@400;500&family=Anybody:wdth,wght@50..150,500..900&family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+/* ================= frame tokens ================= */
+:root {
+  color-scheme: light;
+  --ground: #F3F5F9;
+  --surface: #FFFFFF;
+  --ink: #12141A;
+  --ink-2: #4A5163;
+  --ink-3: #6B7285;
+  --line: #DCE1EA;
+  --line-2: #C7CEDB;
+  --accent: #172E6E;
+  --soft: #E8ECFB;
+  --soft-ink: #172E6E;
+  --stage: #E6EAF1;
+  --pick: #0E7C5A;
+  --pick-ink: #FFFFFF;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --ground: #0D1120;
+    --surface: #151A2B;
+    --ink: #E6E9F2;
+    --ink-2: #A6AEC3;
+    --ink-3: #7F88A2;
+    --line: #262E46;
+    --line-2: #343E5C;
+    --accent: #AFC0F5;
+    --soft: #1E2640;
+    --soft-ink: #C9D4F8;
+    --stage: #1A2034;
+    --pick: #4CC79A;
+    --pick-ink: #0D1120;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #0D1120;
+  --surface: #151A2B;
+  --ink: #E6E9F2;
+  --ink-2: #A6AEC3;
+  --ink-3: #7F88A2;
+  --line: #262E46;
+  --line-2: #343E5C;
+  --accent: #AFC0F5;
+  --soft: #1E2640;
+  --soft-ink: #C9D4F8;
+  --stage: #1A2034;
+  --pick: #4CC79A;
+  --pick-ink: #0D1120;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+h1, h2, h3, h4, p, ul, ol, figure, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+button { font: inherit; color: inherit; }
+img { display: block; max-width: 100%; }
+
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 17px/1.6 "Source Sans 3", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  padding-inline: clamp(16px, 4vw, 40px);
+  -webkit-font-smoothing: antialiased;
+}
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 56px 96px; }
+
+.eyebrow {
+  font: 600 12px/1.3 "Source Code Pro", ui-monospace, "Cascadia Mono", monospace;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--accent);
+}
+.fr-h1 {
+  font-family: "Source Serif 4", Georgia, Cambria, serif;
+  font-weight: 700; font-size: clamp(2.2rem, 5.2vw, 3.5rem); line-height: 1.04;
+  letter-spacing: -.025em; text-wrap: balance; margin-top: 16px; max-width: 17ch;
+}
+.lede { margin-top: 18px; max-width: 62ch; color: var(--ink-2); font-size: clamp(17px, 1.8vw, 18.5px); }
+
+.held { margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 10px 28px; }
+.held-lab { font: 600 11.5px/1.6 "Source Code Pro", ui-monospace, monospace; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-3); }
+.bul { display: flex; flex-direction: column; gap: 6px; }
+.bul li { position: relative; padding-left: 16px; color: var(--ink-2); font-size: 15.5px; line-height: 1.5; max-width: 62ch; }
+.bul li::before { content: ""; position: absolute; left: 0; top: .72em; width: 8px; height: 2px; background: var(--accent); }
+.held .bul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 28px; }
+
+.index { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 40px; }
+.ix {
+  display: flex; flex-direction: column; gap: 6px; padding: 16px 16px 14px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+  text-decoration: none; color: var(--ink); transition: border-color .15s;
+}
+.ix:hover { border-color: var(--accent); }
+.ix-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ix-l { font: 700 26px/1 "Source Serif 4", Georgia, serif; color: var(--accent); }
+.ix-n { font: 700 19px/1.2 "Source Serif 4", Georgia, serif; }
+.ix-d { font-size: 14.5px; line-height: 1.45; color: var(--ink-2); }
+.ix-r { margin-top: auto; padding-top: 6px; font: 500 11px/1.4 "Source Code Pro", ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.pick { font: 600 10.5px/1 "Source Code Pro", ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; background: var(--pick); color: var(--pick-ink); padding: 5px 7px; border-radius: 3px; white-space: nowrap; }
+
+/* ================= direction sections ================= */
+.look { margin-top: clamp(64px, 9vw, 104px); scroll-margin-top: 24px; }
+.look-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 22px; align-items: start; }
+.look-l { font: 700 clamp(3rem, 7vw, 4.4rem)/.82 "Source Serif 4", Georgia, serif; color: var(--accent); grid-row: span 2; }
+.look-t { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.look-t h2 { font: 700 clamp(1.7rem, 3.4vw, 2.3rem)/1.1 "Source Serif 4", Georgia, serif; letter-spacing: -.02em; }
+.look-thesis { color: var(--ink-2); max-width: 64ch; font-size: 17.5px; margin-top: 6px; }
+
+.spec { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin: 22px 0 16px; }
+.spec-g { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.spec-k { font: 600 11px/1 "Source Code Pro", ui-monospace, monospace; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-3); margin-right: 4px; }
+.sw { display: inline-flex; align-items: center; gap: 6px; font: 500 12px/1 "Source Code Pro", ui-monospace, monospace; color: var(--ink-2); }
+.sw i { width: 16px; height: 16px; border-radius: 3px; border: 1px solid var(--line-2); display: block; }
+.spec-v { font-size: 15px; color: var(--ink); font-weight: 600; }
+.spec-v span { color: var(--ink-3); font-weight: 400; }
+
+.stage { background: var(--stage); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.stage.is-scroll { overflow-x: auto; }
+.sizer { overflow: hidden; }
+.hint { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 10px; font-size: 14px; color: var(--ink-3); }
+.fr-btn { border: 1px solid var(--line-2); background: var(--surface); border-radius: 6px; padding: 5px 12px; font-size: 14px; font-weight: 600; color: var(--ink); cursor: pointer; }
+.fr-btn:hover { border-color: var(--accent); }
+
+.notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 32px; margin-top: 26px; }
+.notes h3 { font: 600 11.5px/1.4 "Source Code Pro", ui-monospace, monospace; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 10px; }
+
+.close { margin-top: clamp(64px, 9vw, 104px); padding-top: 28px; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 20px 48px; }
+.close h2 { font: 700 clamp(1.6rem, 3vw, 2rem)/1.15 "Source Serif 4", Georgia, serif; letter-spacing: -.02em; text-wrap: balance; }
+.close p { color: var(--ink-2); max-width: 60ch; }
+.close p + p { margin-top: 12px; }
+
+@media (max-width: 860px) {
+  .index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .notes { grid-template-columns: 1fr; }
+  .close { grid-template-columns: 1fr; }
+  .held { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .index { grid-template-columns: 1fr; }
+  .held .bul { grid-template-columns: 1fr; }
+  .look-head { grid-template-columns: 1fr; }
+  .look-l { grid-row: auto; }
+}
+
+/* ================= mockups: light-only worlds, painted explicitly ================= */
+.mk { width: 1200px; transform-origin: 0 0; background: #FFFFFF; color: #12141A; font-size: 16px; line-height: 1.5; text-align: left; -webkit-font-smoothing: antialiased; }
+.mk * { box-sizing: border-box; }
+.mk :focus-visible { outline: 2px solid #2B4BD8; outline-offset: 2px; }
+.mk .bar { display: flex; align-items: center; gap: 7px; height: 38px; padding: 0 14px; background: #E4E8EF; border-bottom: 1px solid #D3D9E3; font: 500 12px/1 ui-sans-serif, system-ui, "Segoe UI", sans-serif; color: #5B6377; }
+.mk .bar i { width: 10px; height: 10px; border-radius: 50%; background: #C6CCD8; display: block; }
+.mk .bar .url { margin-left: 12px; width: 420px; background: #F7F8FB; border: 1px solid #D3D9E3; border-radius: 6px; padding: 6px 10px; }
+
+/* ---------- A · Service Desk ---------- */
+.a { font-family: "Geist", ui-sans-serif, system-ui, "Segoe UI", sans-serif; color: #0B1020; }
+.a-app { display: grid; grid-template-columns: 236px minmax(0, 1fr); }
+.a-side { background: #F5F6F9; border-right: 1px solid #E3E6EE; padding: 18px 14px 20px; display: flex; flex-direction: column; gap: 22px; }
+.a-brand { display: flex; align-items: center; gap: 10px; padding: 2px 6px; }
+.a-mono { width: 34px; height: 34px; border-radius: 8px; background: #172E6E; color: #FFFFFF; display: grid; place-items: center; font: 600 12px/1 "Geist Mono", ui-monospace, monospace; flex-shrink: 0; }
+.a-brand b { display: block; font-size: 14.5px; font-weight: 600; letter-spacing: -.01em; }
+.a-brand small { display: block; font-size: 12px; color: #667085; }
+.a-lab { font: 500 10.5px/1 "Geist Mono", ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; color: #8A91A5; padding: 0 10px 8px; }
+.a-nav { display: flex; flex-direction: column; gap: 2px; }
+.a-nav span { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border-radius: 8px; font-size: 14px; font-weight: 500; color: #3A4256; }
+.a-nav span.on { background: #172E6E; color: #FFFFFF; }
+.a-nav em { font: 500 11px/1 "Geist Mono", ui-monospace, monospace; font-style: normal; background: #E6E9F1; color: #475067; border-radius: 5px; padding: 3px 6px; }
+.a-foot { margin-top: auto; display: flex; flex-direction: column; gap: 12px; }
+.a-avail { display: flex; align-items: center; gap: 9px; font-size: 12.5px; line-height: 1.35; color: #3A4256; padding: 0 6px; }
+.a-avail i { width: 7px; height: 7px; border-radius: 50%; background: #0E7C5A; box-shadow: 0 0 0 3px #D4EFE3; flex-shrink: 0; }
+.a-cv { display: block; text-align: center; border: 1px solid #D5DAE4; background: #FFFFFF; border-radius: 8px; padding: 9px; font-size: 13.5px; font-weight: 600; }
+.a-main { padding: 0 40px 36px; }
+.a-top { height: 58px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #EDEFF4; }
+.a-crumb { font-size: 13px; color: #667085; }
+.a-crumb b { color: #0B1020; font-weight: 500; }
+.a-k { display: flex; align-items: center; gap: 6px; border: 1px solid #E3E6EE; border-radius: 8px; padding: 6px 8px 6px 12px; font-size: 13px; color: #667085; width: 290px; }
+.a-k .sp { flex: 1; }
+.a-k kbd { font: 500 11px/1 "Geist Mono", ui-monospace, monospace; border: 1px solid #DCE0E8; border-bottom-width: 2px; border-radius: 4px; padding: 3px 5px; color: #475067; background: #FFFFFF; }
+.a-hero { padding: 36px 0 30px; }
+.a-chip { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 500; color: #0B6B4E; background: #E7F5EE; border-radius: 6px; padding: 5px 10px; }
+.a-chip i { width: 6px; height: 6px; border-radius: 50%; background: #0E7C5A; }
+.a-hero h1 { font-size: 56px; font-weight: 600; letter-spacing: -.045em; line-height: 1.02; max-width: 15ch; margin-top: 16px; }
+.a-hero h1 span { color: #172E6E; }
+.a-hero p { margin-top: 16px; font-size: 17px; line-height: 1.55; color: #475067; max-width: 62ch; }
+.a-hero p b { color: #0B1020; font-weight: 600; }
+.a-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.a-col { display: flex; flex-direction: column; gap: 16px; }
+.a-queue, .a-detail, .a-now { border: 1px solid #E3E6EE; border-radius: 12px; overflow: hidden; background: #FFFFFF; }
+.a-qhead { display: flex; justify-content: space-between; padding: 11px 16px; background: #F9FAFB; border-bottom: 1px solid #E3E6EE; font: 500 10.5px/1.2 "Geist Mono", ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; color: #667085; }
+.a-row { display: grid; grid-template-columns: 124px minmax(0, 1fr) 40px; align-items: center; gap: 12px; width: 100%; padding: 13px 16px; border: 0; border-bottom: 1px solid #EDEFF4; background: #FFFFFF; text-align: left; cursor: pointer; font-family: inherit; transition: background-color .15s; }
+.a-row:hover { background: #F5F7FB; }
+.a-row b { display: block; font-size: 15px; font-weight: 600; color: #0B1020; }
+.a-row small { display: block; font-size: 12.5px; color: #667085; margin-top: 1px; }
+.a-row .yr { font: 400 12px/1 "Geist Mono", ui-monospace, monospace; color: #8A91A5; text-align: right; }
+.a-st { display: inline-flex; align-items: center; gap: 6px; font: 500 10.5px/1 "Geist Mono", ui-monospace, monospace; text-transform: uppercase; letter-spacing: .05em; padding: 5px 7px; border-radius: 5px; background: #E3F4EC; color: #0B6B4E; white-space: nowrap; }
+.a-st::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.a-row.on { background: #172E6E; }
+.a-row.on b { color: #FFFFFF; }
+.a-row.on small, .a-row.on .yr { color: #B9C4EA; }
+.a-row.on .a-st { background: #243F8A; color: #BFEBD8; }
+.a-more { display: flex; justify-content: space-between; padding: 12px 16px; font-size: 13.5px; font-weight: 500; color: #172E6E; }
+.a-now { padding: 16px 18px; }
+.a-now b { display: block; font-size: 15.5px; font-weight: 600; margin-top: 8px; }
+.a-now small { display: block; font: 400 12px/1.4 "Geist Mono", ui-monospace, monospace; color: #667085; margin-top: 3px; }
+.a-edu { margin-top: 12px; padding-top: 12px; border-top: 1px solid #EDEFF4; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13.5px; color: #475067; }
+.a-edu span { background: #172E6E; color: #FFFFFF; border-radius: 5px; padding: 3px 8px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.a-now .a-lab { padding: 0; }
+.a-shot { background: #EEF1F6; padding: 14px 14px 0; }
+.a-shot img { width: 100%; height: 176px; object-fit: cover; object-position: top left; border-radius: 6px 6px 0 0; border: 1px solid #DCE0E8; border-bottom: 0; }
+.a-body { padding: 16px 20px 20px; }
+.a-body h3 { font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
+.a-body p { font-size: 14px; color: #475067; margin-top: 6px; line-height: 1.5; }
+.a-met { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; padding-top: 14px; border-top: 1px solid #EDEFF4; }
+.a-met b { display: block; font-size: 20px; font-weight: 600; color: #172E6E; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.a-met span { display: block; font: 400 10.5px/1.35 "Geist Mono", ui-monospace, monospace; text-transform: uppercase; letter-spacing: .04em; color: #667085; margin-top: 3px; }
+.a-rail { display: flex; margin-top: 16px; }
+.a-rail li { flex: 1; position: relative; padding-top: 16px; font: 500 10.5px/1.2 "Geist Mono", ui-monospace, monospace; text-transform: uppercase; letter-spacing: .04em; color: #3A4256; }
+.a-rail li::before { content: ""; position: absolute; top: 2px; left: 0; width: 9px; height: 9px; border-radius: 50%; background: #172E6E; }
+.a-rail li::after { content: ""; position: absolute; top: 5.5px; left: 13px; right: 4px; height: 2px; background: #C7D0EA; }
+.a-rail li:last-child::after { display: none; }
+
+/* ---------- B · Bento Board ---------- */
+.b { font-family: "Instrument Sans", ui-sans-serif, system-ui, "Segoe UI", sans-serif; background: #ECEFF5; color: #10152A; }
+.b-nav { display: flex; align-items: center; justify-content: space-between; height: 68px; padding: 0 32px; }
+.b-name { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; letter-spacing: -.02em; }
+.b-name i { width: 30px; height: 30px; border-radius: 50%; background: #172E6E; color: #F2B138; display: grid; place-items: center; font: 500 11px/1 "JetBrains Mono", ui-monospace, monospace; font-style: normal; }
+.b-links { display: flex; gap: 4px; background: #FFFFFF; border-radius: 999px; padding: 5px; }
+.b-links span { padding: 7px 16px; border-radius: 999px; font-size: 14px; font-weight: 500; color: #475067; }
+.b-links span.on { background: #10152A; color: #FFFFFF; }
+.b-cv { background: #172E6E; color: #FFFFFF; border-radius: 999px; padding: 10px 18px; font-size: 14px; font-weight: 600; }
+.b-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: 206px 206px 300px; gap: 14px; padding: 4px 32px 32px; }
+.b-t { background: #FFFFFF; border-radius: 22px; padding: 22px 24px; position: relative; overflow: hidden; display: flex; flex-direction: column; transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
+.b-t:hover { transform: translateY(-4px); }
+.b-lab { font: 500 11px/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; color: #6A7180; }
+.b-intro { grid-column: 1 / 3; grid-row: 1 / 3; padding: 32px 36px; }
+.b-chip { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; background: #E7F5EE; color: #0B6B4E; border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 600; }
+.b-chip i { width: 7px; height: 7px; border-radius: 50%; background: #0E7C5A; }
+.b-intro h1 { font-size: 52px; line-height: .98; letter-spacing: -.04em; font-weight: 600; margin-top: 20px; }
+.b-intro h1 em { font-style: normal; color: #172E6E; }
+.b-intro p { margin-top: 16px; font-size: 16px; line-height: 1.55; color: #4A5163; max-width: 46ch; }
+.b-btns { margin-top: auto; display: flex; gap: 10px; }
+.b-btn { border-radius: 999px; padding: 12px 20px; font-size: 14.5px; font-weight: 600; background: #10152A; color: #FFFFFF; }
+.b-btn.gh { background: #ECEFF5; color: #10152A; }
+.b-now { grid-column: 3; grid-row: 1; background: #172E6E; color: #FFFFFF; }
+.b-now .b-lab { color: #9FB2EE; }
+.b-now h3 { margin-top: auto; font-size: 22px; font-weight: 600; letter-spacing: -.02em; line-height: 1.15; }
+.b-now p { font-size: 14px; color: #C5CFF0; margin-top: 3px; }
+.b-now small { font: 400 12px/1 "JetBrains Mono", ui-monospace, monospace; color: #9FB2EE; margin-top: 12px; display: block; }
+.b-gate { grid-column: 4; grid-row: 1; background: #F2B138; color: #172E6E; }
+.b-gate .b-lab { color: #5E4106; }
+.b-gate b { margin-top: auto; font-size: 50px; font-weight: 700; letter-spacing: -.045em; line-height: .9; }
+.b-gate p { font-size: 14px; font-weight: 500; margin-top: 10px; color: #3A2A07; }
+.b-mig { grid-column: 3; grid-row: 2; }
+.b-mig b { margin-top: auto; font-size: 34px; font-weight: 600; letter-spacing: -.035em; line-height: 1; }
+.b-mig b span { color: #172E6E; }
+.b-mig p { font-size: 13.5px; color: #4A5163; margin-top: 8px; }
+.b-stack { grid-column: 4; grid-row: 2; }
+.b-chips { margin-top: auto; display: flex; flex-wrap: wrap; gap: 6px; }
+.b-chips span { background: #ECEFF5; border-radius: 999px; padding: 5px 10px; font-size: 12.5px; font-weight: 500; color: #2A3144; }
+.b-shot { grid-column: 1 / 4; grid-row: 3; padding: 0; background: #DDE3EE; }
+.b-shot img { position: absolute; top: 18px; left: 18px; width: calc(100% - 36px); border-radius: 12px; border: 1px solid #CBD3E1; }
+.b-cap { position: absolute; left: 18px; bottom: 18px; background: #FFFFFF; border: 1px solid #E1E5EE; border-radius: 14px; padding: 12px 16px; display: flex; align-items: center; gap: 14px; }
+.b-cap b { display: block; font-size: 15px; font-weight: 600; }
+.b-cap small { display: block; font-size: 12.5px; color: #4A5163; }
+.b-mail { grid-column: 4; grid-row: 3; background: #10152A; color: #FFFFFF; }
+.b-mail .b-lab { color: #8A93AE; }
+.b-mail h3 { margin-top: auto; font-size: 26px; font-weight: 600; letter-spacing: -.03em; line-height: 1.1; }
+.b-arrow { margin-top: 18px; width: 46px; height: 46px; border-radius: 50%; background: #F2B138; color: #10152A; display: grid; place-items: center; font-size: 20px; font-weight: 700; }
+
+/* ---------- C · Schematic ---------- */
+.c {
+  font-family: "Archivo", ui-sans-serif, system-ui, "Segoe UI", sans-serif; color: #0F1B45;
+  background-color: #F3F6FB;
+  background-image: linear-gradient(#DFE6F1 1px, transparent 1px), linear-gradient(90deg, #DFE6F1 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.c-nav { display: flex; align-items: center; justify-content: space-between; height: 62px; padding: 0 40px; background: #F3F6FB; border-bottom: 1.5px solid #172E6E; }
+.c-logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-stretch: 125%; font-size: 15px; letter-spacing: .02em; text-transform: uppercase; }
+.c-logo i { width: 11px; height: 11px; background: #172E6E; display: block; }
+.c-links { display: flex; gap: 30px; font: 400 11px/1 "Martian Mono", ui-monospace, monospace; text-transform: uppercase; letter-spacing: .06em; color: #3B4A7A; }
+.c-links span { padding: 6px 0; }
+.c-links span.on { color: #0F1B45; box-shadow: inset 0 -2px 0 #D9480F; }
+.c-cv { border: 1.5px solid #172E6E; padding: 9px 14px; font: 500 11px/1 "Martian Mono", ui-monospace, monospace; text-transform: uppercase; letter-spacing: .06em; background: #172E6E; color: #FFFFFF; }
+.c-hero { display: grid; grid-template-columns: minmax(0, 1fr) 580px; gap: 40px; padding: 44px 40px 40px; align-items: center; }
+.c-tag { display: flex; align-items: center; gap: 10px; font: 400 11px/1.4 "Martian Mono", ui-monospace, monospace; text-transform: uppercase; letter-spacing: .06em; color: #3B4A7A; }
+.c-tag i { width: 8px; height: 8px; background: #0E7C5A; display: block; }
+.c-hero h1 { font-stretch: 112%; font-weight: 750; font-size: 60px; line-height: .98; letter-spacing: -.025em; margin-top: 18px; }
+.c-hero h1 u { text-decoration: underline; text-decoration-color: #D9480F; text-decoration-thickness: 3px; text-underline-offset: 7px; }
+.c-hero p { margin-top: 20px; font-size: 16.5px; line-height: 1.55; color: #46527A; max-width: 46ch; }
+.c-hero p b { color: #0F1B45; font-weight: 600; }
+.c-btns { display: flex; gap: 10px; margin-top: 26px; }
+.c-btn { font-weight: 600; font-size: 14.5px; padding: 12px 18px; border: 1.5px solid #172E6E; background: #172E6E; color: #FFFFFF; }
+.c-btn.gh { background: #F3F6FB; color: #172E6E; }
+.c-fig { border: 1.5px solid #172E6E; background: #FBFCFE; }
+.c-figcap { display: flex; justify-content: space-between; border-bottom: 1.5px solid #172E6E; padding: 9px 12px; font: 400 10px/1 "Martian Mono", ui-monospace, monospace; text-transform: uppercase; letter-spacing: .06em; color: #3B4A7A; }
+.c-figcap span:last-child { color: #D9480F; }
+.c-fig svg { display: block; width: 100%; height: auto; }
+.c .nd { fill: #FFFFFF; stroke: #172E6E; stroke-width: 1.5; }
+.c .nd.core { fill: #172E6E; }
+.c .nl { font: 600 14px "Archivo", sans-serif; fill: #0F1B45; }
+.c .nl.core { font-size: 17px; font-weight: 750; fill: #FFFFFF; }
+.c .ns { font: 400 9px "Martian Mono", ui-monospace, monospace; letter-spacing: .04em; fill: #56608A; }
+.c .ns.core { fill: #B9C6F0; }
+.c .w { fill: none; stroke: #172E6E; stroke-width: 1.25; }
+.c .fl { fill: none; stroke: #D9480F; stroke-width: 2.25; stroke-dasharray: 3 17; animation: c-flow 1.6s linear infinite; }
+.c .jn { fill: #172E6E; }
+.c .rl { fill: none; stroke: #D9480F; stroke-width: 1.25; stroke-dasharray: 5 4; }
+.c .rt { font: 500 9px "Martian Mono", ui-monospace, monospace; letter-spacing: .05em; fill: #D9480F; }
+@keyframes c-flow { to { stroke-dashoffset: -20; } }
+.c-sheet { margin: 0 40px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); border: 1.5px solid #172E6E; background: #FBFCFE; }
+.c-spec { padding: 20px 22px; border-right: 1.5px solid #172E6E; }
+.c-spec h3 { font-stretch: 112%; font-weight: 700; font-size: 22px; letter-spacing: -.015em; margin-top: 10px; }
+.c-dl { display: grid; grid-template-columns: 112px minmax(0, 1fr); margin-top: 14px; border-top: 1px solid #C9D3E6; }
+.c-dl dt, .c-dl dd { padding: 8px 0; border-bottom: 1px solid #C9D3E6; font-size: 13.5px; line-height: 1.4; }
+.c-dl dt { font: 400 10px/1.9 "Martian Mono", ui-monospace, monospace; text-transform: uppercase; letter-spacing: .06em; color: #56608A; }
+.c-live { display: inline-flex; align-items: center; gap: 6px; font: 500 10px/1 "Martian Mono", ui-monospace, monospace; text-transform: uppercase; letter-spacing: .06em; border: 1.5px solid #0E7C5A; color: #0E7C5A; padding: 4px 6px; }
+.c-live::before { content: ""; width: 6px; height: 6px; background: #0E7C5A; }
+.c-shot { padding: 14px; }
+.c-shot img { width: 100%; height: 222px; object-fit: cover; object-position: top left; border: 1px solid #C9D3E6; }
+.c-shot figcaption { font: 400 10px/1 "Martian Mono", ui-monospace, monospace; text-transform: uppercase; color: #56608A; margin-top: 10px; letter-spacing: .05em; }
+.c-title { margin: 24px 40px 32px; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; border: 1.5px solid #172E6E; background: #FBFCFE; }
+.c-title div { padding: 9px 12px; border-right: 1.5px solid #172E6E; font: 400 10px/1.6 "Martian Mono", ui-monospace, monospace; text-transform: uppercase; letter-spacing: .06em; color: #56608A; }
+.c-title div:last-child { border-right: 0; }
+.c-title b { display: block; font: 600 13px/1.3 "Archivo", sans-serif; font-stretch: 112%; color: #0F1B45; text-transform: none; letter-spacing: 0; }
+
+/* ---------- D · Hi-Vis ---------- */
+.d { font-family: "Figtree", ui-sans-serif, system-ui, "Segoe UI", sans-serif; color: #0E1430; }
+.d-stripe { height: 12px; background: repeating-linear-gradient(135deg, #FFD400 0 14px, #172E6E 14px 28px); }
+.d-nav { display: flex; align-items: center; justify-content: space-between; height: 72px; padding: 0 40px; border-bottom: 2.5px solid #172E6E; }
+.d-brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 16.5px; color: #172E6E; }
+.d-brand i { width: 42px; height: 42px; background: #172E6E; color: #FFD400; display: grid; place-items: center; font: 850 15px/1 "Anybody", sans-serif; font-stretch: 120%; font-style: normal; }
+.d-links { display: flex; gap: 30px; font-weight: 700; font-size: 15px; color: #172E6E; }
+.d-links span { padding: 4px 0; }
+.d-links span.on { box-shadow: inset 0 -5px 0 #FFD400; }
+.d-cv { background: #FFD400; border: 2.5px solid #172E6E; box-shadow: 4px 4px 0 #172E6E; padding: 9px 16px; font-weight: 800; font-size: 13.5px; color: #172E6E; text-transform: uppercase; letter-spacing: .05em; }
+.d-hero { padding: 38px 40px 34px; }
+.d-kick { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 13.5px; color: #172E6E; text-transform: uppercase; letter-spacing: .07em; }
+.d-kick i { width: 10px; height: 10px; background: #0E7C5A; border-radius: 50%; }
+.d-h1 { margin-top: 18px; font-family: "Anybody", "Figtree", ui-sans-serif, sans-serif; font-weight: 850; font-stretch: 118%; font-size: 96px; line-height: .9; letter-spacing: -.015em; text-transform: uppercase; color: #172E6E; }
+.d-h1 .ln { display: block; }
+.d-h1 mark { background: #FFD400; color: #172E6E; padding: 0 .06em; }
+.d.play .d-h1 .ln { animation: d-stretch 1s cubic-bezier(.2, .8, .2, 1) both; }
+.d.play .d-h1 .ln:nth-child(2) { animation-delay: .09s; }
+.d.play .d-h1 .ln:nth-child(3) { animation-delay: .18s; }
+@keyframes d-stretch { from { font-stretch: 55%; } to { font-stretch: 118%; } }
+.d-sub { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-top: 26px; }
+.d-sub p { font-size: 18px; line-height: 1.5; color: #2F3654; max-width: 52ch; }
+.d-sub p b { color: #0E1430; }
+.d-btns { display: flex; gap: 14px; flex-shrink: 0; }
+.d-btn { border: 2.5px solid #172E6E; background: #172E6E; color: #FFFFFF; padding: 13px 20px; font-weight: 800; font-size: 14px; text-transform: uppercase; letter-spacing: .05em; box-shadow: 5px 5px 0 #FFD400; }
+.d-btn.gh { background: #FFFFFF; color: #172E6E; box-shadow: 5px 5px 0 #172E6E; }
+.d-marq { background: #172E6E; overflow: hidden; }
+.d-track { display: flex; width: max-content; animation: d-marq 36s linear infinite; }
+.d-track span { display: flex; align-items: center; gap: 22px; margin-right: 22px; padding: 14px 0; white-space: nowrap; font-family: "Anybody", "Figtree", sans-serif; font-weight: 750; font-stretch: 115%; font-size: 20px; text-transform: uppercase; color: #FFFFFF; }
+.d-track span::after { content: ""; width: 10px; height: 10px; background: #FFD400; transform: rotate(45deg); }
+@keyframes d-marq { to { transform: translateX(-50%); } }
+.d-work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px; padding: 36px 40px 46px; }
+.d-card { border: 2.5px solid #172E6E; background: #FFFFFF; box-shadow: 8px 8px 0 #172E6E; transition: transform .2s, box-shadow .2s; }
+.d-card:hover { transform: translate(-3px, -3px); box-shadow: 11px 11px 0 #172E6E; }
+.d-card img { width: 100%; height: 170px; object-fit: cover; object-position: top left; border-bottom: 2.5px solid #172E6E; }
+.d-cb { padding: 18px 20px 20px; }
+.d-sign { display: inline-block; background: #FFD400; border: 2px solid #172E6E; padding: 4px 8px; font-weight: 800; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #172E6E; }
+.d-cb h3 { font-family: "Anybody", "Figtree", sans-serif; font-weight: 800; font-stretch: 108%; font-size: 25px; line-height: 1.05; margin-top: 12px; color: #172E6E; letter-spacing: -.01em; }
+.d-cb p { font-size: 14.5px; line-height: 1.5; color: #2F3654; margin-top: 8px; }
+.d-cb small { display: block; margin-top: 12px; font-weight: 700; font-size: 12.5px; color: #172E6E; }
+
+@media (prefers-reduced-motion: reduce) {
+  .c .fl { animation: none; }
+  .d-track { animation: none; }
+  .d.play .d-h1 .ln { animation: none; }
+  .b-t, .d-card, .a-row { transition: none; }
+  #d-replay { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Portfolio redesign · Round 1 · September 2026</p>
+    <h1 class="fr-h1">Four ways the portfolio could look next.</h1>
+    <p class="lede">
+      Each mockup is the desktop Home page, drawn at 1200px and scaled to fit. The content, headline and
+      screenshots are the same in all four, so the only thing that changes is the visual system. Pick one
+      letter, or take pieces from several.
+    </p>
+    <div class="held">
+      <p class="held-lab">Same in all four</p>
+      <ul class="bul">
+        <li>Content stays in <code>src/app/data/</code>, with no copy rewrites</li>
+        <li>Light mode, solid fills, no gradients or glass</li>
+        <li>Navy #172E6E stays the brand colour</li>
+        <li>Motion switches off under reduced-motion</li>
+        <li>The phone bottom tab bar stays</li>
+        <li>Angular structure and routing are unchanged</li>
+      </ul>
+    </div>
+
+    <nav class="index" aria-label="Directions">
+      <a class="ix" href="#look-a">
+        <span class="ix-top"><span class="ix-l">A</span></span>
+        <span class="ix-n">Service Desk</span>
+        <span class="ix-d">The site as the kind of tool you build.</span>
+        <span class="ix-r">Risk medium · Effort large</span>
+      </a>
+      <a class="ix" href="#look-b">
+        <span class="ix-top"><span class="ix-l">B</span></span>
+        <span class="ix-n">Bento Board</span>
+        <span class="ix-d">Everything on one screen, in tiles.</span>
+        <span class="ix-r">Risk low · Effort small</span>
+      </a>
+      <a class="ix" href="#look-c">
+        <span class="ix-top"><span class="ix-l">C</span><span class="pick">My pick</span></span>
+        <span class="ix-n">Schematic</span>
+        <span class="ix-d">The hero is a live diagram of TicketDesk.</span>
+        <span class="ix-r">Risk medium · Effort medium</span>
+      </a>
+      <a class="ix" href="#look-d">
+        <span class="ix-top"><span class="ix-l">D</span></span>
+        <span class="ix-n">Hi-Vis</span>
+        <span class="ix-d">Warehouse signage: loud type, safety yellow.</span>
+        <span class="ix-r">Risk high · Effort medium</span>
+      </a>
+    </nav>
+  </header>
+
+  <!-- ===================== A ===================== -->
+  <section class="look" id="look-a" aria-labelledby="h-a">
+    <div class="look-head">
+      <span class="look-l" aria-hidden="true">A</span>
+      <div class="look-t"><h2 id="h-a">Service Desk</h2></div>
+      <p class="look-thesis">The portfolio as the kind of tool you build: a sidebar, a work queue, and a detail pane that follows your selection.</p>
+    </div>
+    <div class="spec">
+      <div class="spec-g"><span class="spec-k">Palette</span>
+        <span class="sw"><i style="background:#FFFFFF"></i>#FFFFFF</span>
+        <span class="sw"><i style="background:#F5F6F9"></i>#F5F6F9</span>
+        <span class="sw"><i style="background:#172E6E"></i>#172E6E</span>
+        <span class="sw"><i style="background:#0B1020"></i>#0B1020</span>
+        <span class="sw"><i style="background:#0E7C5A"></i>#0E7C5A</span>
+      </div>
+      <div class="spec-g"><span class="spec-k">Type</span><span class="spec-v">Geist <span>+ Geist Mono</span></span></div>
+    </div>
+
+    <div class="stage"><div class="sizer">
+      <div class="mk a">
+        <div class="bar"><i></i><i></i><i></i><span class="url">codescribe01.github.io/portfolio/</span></div>
+        <div class="a-app">
+          <aside class="a-side">
+            <div class="a-brand"><span class="a-mono">NB</span><div><b>Nanu Banshival</b><small>Software Engineer</small></div></div>
+            <div>
+              <p class="a-lab">Pages</p>
+              <div class="a-nav">
+                <span class="on">Home</span>
+                <span>Work <em>6</em></span>
+                <span>About</span>
+                <span>Contact</span>
+              </div>
+            </div>
+            <div class="a-foot">
+              <p class="a-avail"><i></i>Open to full-time software engineering roles</p>
+              <span class="a-cv">Download résumé</span>
+            </div>
+          </aside>
+          <div class="a-main">
+            <div class="a-top">
+              <span class="a-crumb"><b>Home</b></span>
+              <span class="a-k">Jump to a project<span class="sp"></span><kbd>Ctrl</kbd><kbd>K</kbd></span>
+            </div>
+            <div class="a-hero">
+              <span class="a-chip"><i></i>In production at DBLB Tech</span>
+              <h1>Systems that move <span>real work through.</span></h1>
+              <p>I'm Nanu — a software engineer building the platforms businesses run their day on. <b>Service desks, multi-tenant POS/ERP, vendor onboarding.</b> ASP.NET Core and SQL Server underneath, Angular on top.</p>
+            </div>
+            <div class="a-split">
+              <div class="a-col">
+                <div class="a-queue">
+                  <div class="a-qhead"><span>Selected work</span><span>3 of 6</span></div>
+                  <button type="button" class="a-row" data-i="0">
+                    <span><span class="a-st">In production</span></span>
+                    <span><b>TicketDesk</b><small>ASP.NET Core 8 · EF Core · Graph</small></span>
+                    <span class="yr">2026</span>
+                  </button>
+                  <button type="button" class="a-row" data-i="1">
+                    <span><span class="a-st">In production</span></span>
+                    <span><b>Multi-tenant POS / ERP</b><small>Angular 17 · .NET 8 · Dapper</small></span>
+                    <span class="yr">2026</span>
+                  </button>
+                  <button type="button" class="a-row" data-i="2">
+                    <span><span class="a-st">Shipped</span></span>
+                    <span><b>.NET 10 migration</b><small>ASP.NET Core · Quartz · SQL Server</small></span>
+                    <span class="yr">2026</span>
+                  </button>
+                  <div class="a-more"><span>All six systems</span><span aria-hidden="true">→</span></div>
+                </div>
+                <div class="a-now">
+                  <p class="a-lab">Currently</p>
+                  <b>Software Engineer · DBLB Tech</b>
+                  <small>Mar 2026 — Present · Remote</small>
+                  <div class="a-edu">B.Tech CSE — RTU Kota, 2025<span>Qualified GATE 2026</span></div>
+                </div>
+              </div>
+              <div class="a-detail" id="a-detail" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+    <p class="hint">Click a row in the queue: the detail pane follows it.</p>
+
+    <div class="notes">
+      <div><h3>What changes</h3><ul class="bul">
+        <li>Desktop nav moves into a left sidebar, with availability and the résumé pinned at its foot.</li>
+        <li>Featured work becomes a queue (status, system, stack, year) with a detail pane that swaps on click.</li>
+        <li>A Ctrl+K palette jumps straight to any of the six projects.</li>
+      </ul></div>
+      <div><h3>What stays</h3><ul class="bul">
+        <li>Navy as the single brand colour, solid fills throughout.</li>
+        <li>The lifecycle rail, now at the foot of the detail pane.</li>
+        <li>Phones keep the bottom tab bar; the sidebar is desktop only.</li>
+      </ul></div>
+      <div><h3>Watch for</h3><ul class="bul">
+        <li>The biggest structural change of the four: nav, Home and project-card all get rebuilt.</li>
+        <li>It can read as a dashboard rather than a person, so the hero copy has to carry the warmth.</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <!-- ===================== B ===================== -->
+  <section class="look" id="look-b" aria-labelledby="h-b">
+    <div class="look-head">
+      <span class="look-l" aria-hidden="true">B</span>
+      <div class="look-t"><h2 id="h-b">Bento Board</h2></div>
+      <p class="look-thesis">Everything a recruiter needs on one screen, in tiles: who you are, where you work, what you've shipped.</p>
+    </div>
+    <div class="spec">
+      <div class="spec-g"><span class="spec-k">Palette</span>
+        <span class="sw"><i style="background:#ECEFF5"></i>#ECEFF5</span>
+        <span class="sw"><i style="background:#FFFFFF"></i>#FFFFFF</span>
+        <span class="sw"><i style="background:#172E6E"></i>#172E6E</span>
+        <span class="sw"><i style="background:#F2B138"></i>#F2B138</span>
+        <span class="sw"><i style="background:#10152A"></i>#10152A</span>
+      </div>
+      <div class="spec-g"><span class="spec-k">Type</span><span class="spec-v">Instrument Sans <span>+ JetBrains Mono</span></span></div>
+    </div>
+
+    <div class="stage"><div class="sizer">
+      <div class="mk b">
+        <div class="bar"><i></i><i></i><i></i><span class="url">codescribe01.github.io/portfolio/</span></div>
+        <header class="b-nav">
+          <span class="b-name"><i>NB</i>Nanu Banshival</span>
+          <span class="b-links"><span class="on">Home</span><span>Work</span><span>About</span><span>Contact</span></span>
+          <span class="b-cv">Résumé ↓</span>
+        </header>
+        <div class="b-grid">
+          <section class="b-t b-intro">
+            <span class="b-chip"><i></i>Open to full-time roles</span>
+            <h1>Systems that move <em>real work through.</em></h1>
+            <p>I'm Nanu — a software engineer building the platforms businesses run their day on: service desks, multi-tenant POS/ERP, vendor onboarding.</p>
+            <div class="b-btns"><span class="b-btn">See the work →</span><span class="b-btn gh">Download résumé</span></div>
+          </section>
+          <section class="b-t b-now">
+            <span class="b-lab">Currently</span>
+            <h3>Software Engineer</h3>
+            <p>DBLB Tech · Remote</p>
+            <small>Mar 2026 — Present</small>
+          </section>
+          <section class="b-t b-gate">
+            <span class="b-lab">Exam</span>
+            <b>GATE<br>2026</b>
+            <p>Qualified — Computer Science &amp; IT</p>
+          </section>
+          <section class="b-t b-mig">
+            <span class="b-lab">Migration</span>
+            <b>.NET 4.8 <span>→ 10</span></b>
+            <p>5 projects moved, 0 API contract changes</p>
+          </section>
+          <section class="b-t b-stack">
+            <span class="b-lab">Daily stack</span>
+            <div class="b-chips"><span>ASP.NET Core</span><span>Angular</span><span>SQL Server</span><span>EF Core</span><span>Azure DevOps</span></div>
+          </section>
+          <section class="b-t b-shot">
+            <img src="../public/work/ticketdesk/dashboard.png" alt="TicketDesk admin dashboard">
+            <div class="b-cap"><div><b>TicketDesk</b><small>Service-desk &amp; AMC platform · 17 field-agent endpoints</small></div><span class="b-chip"><i></i>In production</span></div>
+          </section>
+          <section class="b-t b-mail">
+            <span class="b-lab">Contact</span>
+            <h3>Hiring? Email is fastest.</h3>
+            <span class="b-arrow" aria-hidden="true">→</span>
+          </section>
+        </div>
+      </div>
+    </div></div>
+    <p class="hint">Hover a tile: it lifts.</p>
+
+    <div class="notes">
+      <div><h3>What changes</h3><ul class="bul">
+        <li>Home becomes a tile grid: intro, current role, GATE 2026, the .NET migration, stack, a TicketDesk shot and an email tile.</li>
+        <li>Pill-shaped nav and buttons; tiles lift on hover.</li>
+        <li>Saffron joins navy as a second solid colour.</li>
+      </ul></div>
+      <div><h3>What stays</h3><ul class="bul">
+        <li>Work and About keep their current structure, in the new type.</li>
+        <li>Solid fills, light mode, the same content.</li>
+      </ul></div>
+      <div><h3>Watch for</h3><ul class="bul">
+        <li>Bento is the most common "modern portfolio" layout right now. It's the quickest to build, and the most likely to read as a template, which you've pushed back on before.</li>
+        <li>The navy stats band goes away; its facts move into tiles.</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <!-- ===================== C ===================== -->
+  <section class="look" id="look-c" aria-labelledby="h-c">
+    <div class="look-head">
+      <span class="look-l" aria-hidden="true">C</span>
+      <div class="look-t"><h2 id="h-c">Schematic</h2><span class="pick">My pick</span></div>
+      <p class="look-thesis">Show the system itself. The hero is an as-built diagram of TicketDesk, with data moving along the wires, drawn on a faint drawing-sheet grid.</p>
+    </div>
+    <div class="spec">
+      <div class="spec-g"><span class="spec-k">Palette</span>
+        <span class="sw"><i style="background:#F3F6FB"></i>#F3F6FB</span>
+        <span class="sw"><i style="background:#FBFCFE"></i>#FBFCFE</span>
+        <span class="sw"><i style="background:#172E6E"></i>#172E6E</span>
+        <span class="sw"><i style="background:#0F1B45"></i>#0F1B45</span>
+        <span class="sw"><i style="background:#D9480F"></i>#D9480F</span>
+      </div>
+      <div class="spec-g"><span class="spec-k">Type</span><span class="spec-v">Archivo Expanded <span>+ Martian Mono</span></span></div>
+    </div>
+
+    <div class="stage"><div class="sizer">
+      <div class="mk c">
+        <div class="bar"><i></i><i></i><i></i><span class="url">codescribe01.github.io/portfolio/</span></div>
+        <header class="c-nav">
+          <span class="c-logo"><i></i>Nanu Banshival</span>
+          <span class="c-links"><span class="on">Home</span><span>Work</span><span>About</span><span>Contact</span></span>
+          <span class="c-cv">Résumé</span>
+        </header>
+        <section class="c-hero">
+          <div>
+            <p class="c-tag"><i></i>Software engineer · ASP.NET Core · Angular · SQL Server</p>
+            <h1>Systems that move <u>real work</u> through.</h1>
+            <p>I'm Nanu. I build the platforms businesses run their day on: <b>service desks, multi-tenant POS/ERP, vendor onboarding</b>, with most of the care spent where records get validated and approvals change hands.</p>
+            <div class="c-btns"><span class="c-btn">See the work →</span><span class="c-btn gh">Download résumé</span></div>
+          </div>
+          <figure class="c-fig">
+            <div class="c-figcap"><span>Fig. 1 · TicketDesk, as built</span><span>■ Data in motion</span></div>
+            <svg viewBox="0 0 600 360" role="img" aria-label="TicketDesk architecture: field agents call a 17-endpoint JWT mobile API into TicketDesk; Tally ERP syncs three entities in; notifications leave through Microsoft Graph on six delivery paths; data lives in SQL Server; Azure DevOps deploys it.">
+              <g>
+                <path class="w" d="M98 80V150"/>
+                <path class="w" d="M180 180H218"/>
+                <path class="w" d="M300 76V136"/>
+                <path class="w" d="M420 54H401V166H382"/>
+                <path class="w" d="M382 194H401V280H420"/>
+                <path class="w" d="M300 224V288"/>
+              </g>
+              <g>
+                <path class="fl" d="M98 80V150"/>
+                <path class="fl" d="M180 180H218" style="animation-delay:-.4s"/>
+                <path class="fl" d="M300 76V136" style="animation-delay:-.9s"/>
+                <path class="fl" d="M420 54H401V166H382" style="animation-delay:-.2s"/>
+                <path class="fl" d="M382 194H401V280H420" style="animation-delay:-1.1s"/>
+                <path class="fl" d="M300 224V288" style="animation-delay:-.6s"/>
+              </g>
+              <g>
+                <rect class="nd" x="16" y="24" width="164" height="56"/>
+                <text class="nl" x="28" y="47">Field agents</text>
+                <text class="ns" x="28" y="66">SERIALS · ATTACHMENTS</text>
+
+                <rect class="nd" x="16" y="150" width="164" height="60"/>
+                <text class="nl" x="28" y="175">Mobile REST API</text>
+                <text class="ns" x="28" y="195">17 ENDPOINTS · JWT</text>
+
+                <rect class="nd" x="218" y="24" width="164" height="52"/>
+                <text class="nl" x="230" y="46">Azure DevOps</text>
+                <text class="ns" x="230" y="64">CI/CD PIPELINE</text>
+
+                <rect class="nd core" x="218" y="136" width="164" height="88"/>
+                <text class="nl core" x="232" y="170">TicketDesk</text>
+                <text class="ns core" x="232" y="191">ASP.NET CORE 8</text>
+                <text class="ns core" x="232" y="206">TICKETS · AMC · SLA</text>
+
+                <rect class="nd" x="420" y="24" width="164" height="60"/>
+                <text class="nl" x="432" y="49">Tally ERP</text>
+                <text class="ns" x="432" y="69">3 ENTITIES · SYNCID</text>
+
+                <rect class="nd" x="420" y="250" width="164" height="60"/>
+                <text class="nl" x="432" y="275">Microsoft Graph</text>
+                <text class="ns" x="432" y="295">6 DELIVERY PATHS</text>
+
+                <rect class="nd" x="218" y="288" width="164" height="52"/>
+                <text class="nl" x="230" y="310">SQL Server</text>
+                <text class="ns" x="230" y="328">EF CORE</text>
+              </g>
+              <g>
+                <circle class="jn" cx="98" cy="80" r="2.5"/><circle class="jn" cx="98" cy="150" r="2.5"/>
+                <circle class="jn" cx="180" cy="180" r="2.5"/><circle class="jn" cx="218" cy="180" r="2.5"/>
+                <circle class="jn" cx="300" cy="76" r="2.5"/><circle class="jn" cx="300" cy="136" r="2.5"/>
+                <circle class="jn" cx="382" cy="166" r="2.5"/><circle class="jn" cx="420" cy="54" r="2.5"/>
+                <circle class="jn" cx="382" cy="194" r="2.5"/><circle class="jn" cx="420" cy="280" r="2.5"/>
+                <circle class="jn" cx="300" cy="224" r="2.5"/><circle class="jn" cx="300" cy="288" r="2.5"/>
+              </g>
+              <rect class="rl" x="412" y="242" width="180" height="76" rx="6"/>
+              <text class="rt" x="412" y="336">REV · SMTP → GRAPH</text>
+            </svg>
+          </figure>
+        </section>
+        <section class="c-sheet">
+          <div class="c-spec">
+            <span class="c-live">In production</span>
+            <h3>TicketDesk — Service-Desk &amp; AMC Platform</h3>
+            <dl class="c-dl">
+              <dt>Role</dt><dd>Led major development, DBLB Tech</dd>
+              <dt>Interfaces</dt><dd>Tally ERP · Mobile API · Microsoft Graph</dd>
+              <dt>Delivery</dt><dd>Azure DevOps CI/CD, 100+ commits in 3 months</dd>
+              <dt>Stack</dt><dd>ASP.NET Core 8 · EF Core · SQL Server</dd>
+            </dl>
+          </div>
+          <figure class="c-shot">
+            <img src="../public/work/ticketdesk/dashboard.png" alt="TicketDesk admin dashboard">
+            <figcaption>Detail A · Admin dashboard</figcaption>
+          </figure>
+        </section>
+        <footer class="c-title">
+          <div>Drawing<b>Nanu Banshival · Portfolio</b></div>
+          <div>Sheet<b>1 of 4 · Home</b></div>
+          <div>Revision<b>2026.09</b></div>
+          <div>Status<b>Open to roles</b></div>
+        </footer>
+      </div>
+    </div></div>
+    <p class="hint">The orange dashes are the only animation: data moving along the wires.</p>
+
+    <div class="notes">
+      <div><h3>What changes</h3><ul class="bul">
+        <li>The drifting-records canvas gives way to a real architecture diagram: Tally ERP sync, the 17-endpoint mobile API, Graph notifications, CI/CD.</li>
+        <li>Faint drawing-sheet grid, 1.5px navy linework, square corners throughout.</li>
+        <li>Redline orange is used only for markup: data in motion, one revision note, the active nav underline.</li>
+        <li>Project cards become spec sheets; every page ends in a title block ("Sheet 1 of 4").</li>
+      </ul></div>
+      <div><h3>What stays</h3><ul class="bul">
+        <li>Navy is the ink; fills stay solid; light mode.</li>
+        <li>Lifecycle rails, which already read as wiring.</li>
+        <li>The Work filter chips and gallery lightbox, restyled.</li>
+      </ul></div>
+      <div><h3>Watch for</h3><ul class="bul">
+        <li>Each featured project needs its own diagram, and every node on it has to be true. That's real authoring time.</li>
+        <li>The grid has to stay faint on phones or it gets busy.</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <!-- ===================== D ===================== -->
+  <section class="look" id="look-d" aria-labelledby="h-d">
+    <div class="look-head">
+      <span class="look-l" aria-hidden="true">D</span>
+      <div class="look-t"><h2 id="h-d">Hi-Vis</h2></div>
+      <p class="look-thesis">Warehouse-floor signage for someone who writes warehouse software: oversized expanded type, safety yellow, a hazard stripe.</p>
+    </div>
+    <div class="spec">
+      <div class="spec-g"><span class="spec-k">Palette</span>
+        <span class="sw"><i style="background:#FFFFFF"></i>#FFFFFF</span>
+        <span class="sw"><i style="background:#172E6E"></i>#172E6E</span>
+        <span class="sw"><i style="background:#FFD400"></i>#FFD400</span>
+        <span class="sw"><i style="background:#0E1430"></i>#0E1430</span>
+        <span class="sw"><i style="background:#0E7C5A"></i>#0E7C5A</span>
+      </div>
+      <div class="spec-g"><span class="spec-k">Type</span><span class="spec-v">Anybody <span>(variable width) + Figtree</span></span></div>
+    </div>
+
+    <div class="stage"><div class="sizer">
+      <div class="mk d play" id="mk-d">
+        <div class="bar"><i></i><i></i><i></i><span class="url">codescribe01.github.io/portfolio/</span></div>
+        <div class="d-stripe"></div>
+        <header class="d-nav">
+          <span class="d-brand"><i>NB</i>Nanu Banshival</span>
+          <span class="d-links"><span class="on">Home</span><span>Work</span><span>About</span><span>Contact</span></span>
+          <span class="d-cv">Résumé</span>
+        </header>
+        <section class="d-hero">
+          <p class="d-kick"><i></i>Open to full-time roles · Bharatpur, India</p>
+          <h1 class="d-h1"><span class="ln">Systems that</span><span class="ln">move <mark>real work</mark></span><span class="ln">through.</span></h1>
+          <div class="d-sub">
+            <p>I'm Nanu — a software engineer building the platforms businesses run their day on: <b>service desks, multi-tenant POS/ERP, vendor onboarding.</b></p>
+            <div class="d-btns"><span class="d-btn">See the work →</span><span class="d-btn gh">Résumé</span></div>
+          </div>
+        </section>
+        <div class="d-marq" aria-hidden="true">
+          <div class="d-track">
+            <span>ASP.NET Core</span><span>C#</span><span>Angular</span><span>SQL Server</span><span>EF Core</span><span>Dapper</span><span>Azure DevOps</span><span>Microsoft Graph</span><span>Quartz</span><span>REST APIs</span>
+            <span>ASP.NET Core</span><span>C#</span><span>Angular</span><span>SQL Server</span><span>EF Core</span><span>Dapper</span><span>Azure DevOps</span><span>Microsoft Graph</span><span>Quartz</span><span>REST APIs</span>
+          </div>
+        </div>
+        <section class="d-work">
+          <article class="d-card">
+            <img src="../public/work/ticketdesk/dashboard.png" alt="TicketDesk admin dashboard">
+            <div class="d-cb">
+              <span class="d-sign">In production</span>
+              <h3>TicketDesk — Service-Desk &amp; AMC</h3>
+              <p>Ticket lifecycle, AMC contracts, Tally ERP sync and a 17-endpoint field-agent API, deployed continuously through Azure DevOps.</p>
+              <small>ASP.NET Core 8 · EF Core · SQL Server · Microsoft Graph</small>
+            </div>
+          </article>
+          <article class="d-card">
+            <img src="../public/work/pos-erp/shipment.png" alt="Warehouse shipment with invoice coverage">
+            <div class="d-cb">
+              <span class="d-sign">In production</span>
+              <h3>Multi-Tenant POS / ERP</h3>
+              <p>Shipment-to-invoice workflow with single-deduction stock logic, FEFO batch picking, and an invoice load cut from three round-trips to one.</p>
+              <small>Angular 17 · .NET 8 · Dapper · SQL Server</small>
+            </div>
+          </article>
+        </section>
+      </div>
+    </div></div>
+    <p class="hint"><button type="button" class="fr-btn" id="d-replay">Replay the headline</button>The headline stretches out along the font's width axis on load.</p>
+
+    <div class="notes">
+      <div><h3>What changes</h3><ul class="bul">
+        <li>Oversized uppercase headline that stretches to full width on load.</li>
+        <li>A navy marquee of the stack, and thick-bordered cards with solid offset shadows.</li>
+        <li>Safety yellow becomes a second brand colour, rationed to the stripe, one highlight, chips and button shadows.</li>
+      </ul></div>
+      <div><h3>What stays</h3><ul class="bul">
+        <li>Navy, a white ground, solid fills. The stripe is hard-edged, not a blend.</li>
+        <li>Card anatomy: status, title, summary, stack.</li>
+      </ul></div>
+      <div><h3>Watch for</h3><ul class="bul">
+        <li>The loudest option. It makes a strong first impression, but it pushes past "subtle".</li>
+        <li>Two moving pieces (marquee, headline) is the ceiling; any more and it tips into gimmick.</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section class="close" aria-labelledby="h-close">
+    <h2 id="h-close">Why C, and what happens next</h2>
+    <div>
+      <p>
+        C is the only direction where the eye-catching part is also proof of the work. The diagram shows an
+        ERP sync, a mobile API and a notification layer you actually built, where the current hero shows
+        abstract records drifting. It keeps navy, solid fills and restrained motion, and it doesn't look
+        like any template.
+      </p>
+      <p>
+        Pieces combine well: C with A's Ctrl+K palette, or C's spec sheets inside B's grid. Once you've
+        picked, I'll list the token and component changes before touching any code.
+      </p>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  /* ---------- scale each 1200px mockup to its stage ---------- */
+  var W = 1200, MIN = 0.56;
+  var stages = Array.prototype.slice.call(document.querySelectorAll('.stage'));
+  function fit(stage) {
+    var sizer = stage.firstElementChild, mk = sizer.firstElementChild;
+    var s = Math.min(1, stage.clientWidth / W);
+    var scroll = s < MIN;
+    if (scroll) s = MIN;
+    mk.style.transform = 'scale(' + s + ')';
+    sizer.style.width = (W * s) + 'px';
+    sizer.style.height = (mk.offsetHeight * s) + 'px';
+    stage.classList.toggle('is-scroll', scroll);
+  }
+  stages.forEach(function (stage) {
+    var run = function () { fit(stage); };
+    if ('ResizeObserver' in window) {
+      var ro = new ResizeObserver(run);
+      ro.observe(stage);
+      ro.observe(stage.firstElementChild.firstElementChild);
+    } else {
+      window.addEventListener('resize', run);
+    }
+    run();
+  });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { stages.forEach(fit); });
+
+  /* ---------- A: queue drives the detail pane ---------- */
+  var A = [
+    {
+      name: 'TicketDesk — Service-Desk & AMC Platform',
+      img: '../public/work/ticketdesk/dashboard.png', alt: 'TicketDesk admin dashboard',
+      summary: 'Ticket lifecycle, contract management, ERP sync and a field-agent mobile API, deployed continuously through Azure DevOps.',
+      metrics: [['17', 'Field-agent API endpoints'], ['6', 'Notification delivery paths'], ['3', 'ERP entities synced']],
+      rail: ['Raised', 'Assigned', 'SLA tracked', 'AMC billed']
+    },
+    {
+      name: 'Multi-Tenant POS / ERP Platform',
+      img: '../public/work/pos-erp/shipment.png', alt: 'Warehouse shipment with invoice coverage',
+      summary: 'Warehouse, invoicing and inventory on a multi-tenant retail platform, where a miscounted stock deduction becomes a real financial problem.',
+      metrics: [['3 → 1', 'Load round-trips'], ['FEFO', 'Batch picking'], ['0', 'Stock-bypass holes left']],
+      rail: ['Shipment', 'Coverage', 'Invoice', 'Stock posted']
+    },
+    {
+      name: '.NET 10 Migration — Warehouse Management',
+      img: '../public/work/wms-migration/picking-menu.png', alt: 'Warehouse picking menu running on .NET 10',
+      summary: 'A live warehouse system moved from .NET Framework 4.8 to .NET 10 across five projects, without changing a business rule or an API contract.',
+      metrics: [['5', 'Projects migrated'], ['4.8 → 10', '.NET version'], ['0', 'Contract changes']],
+      rail: ['.NET 4.8', 'Re-platform', 'Regressions', '.NET 10']
+    }
+  ];
+  var rows = Array.prototype.slice.call(document.querySelectorAll('.a-row'));
+  var detail = document.getElementById('a-detail');
+  function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  function show(i) {
+    rows.forEach(function (r, j) { r.classList.toggle('on', i === j); r.setAttribute('aria-pressed', String(i === j)); });
+    var p = A[i];
+    detail.innerHTML =
+      '<div class="a-shot"><img src="' + p.img + '" alt="' + esc(p.alt) + '"></div>' +
+      '<div class="a-body"><h3>' + esc(p.name) + '</h3><p>' + esc(p.summary) + '</p>' +
+      '<div class="a-met">' + p.metrics.map(function (m) { return '<div><b>' + esc(m[0]) + '</b><span>' + esc(m[1]) + '</span></div>'; }).join('') + '</div>' +
+      '<ol class="a-rail">' + p.rail.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol></div>';
+  }
+  rows.forEach(function (r, i) { r.addEventListener('click', function () { show(i); }); });
+  show(0);
+
+  /* ---------- D: replay the stretch ---------- */
+  var mkD = document.getElementById('mk-d');
+  document.getElementById('d-replay').addEventListener('click', function () {
+    mkD.classList.remove('play');
+    void mkD.offsetWidth;
+    mkD.classList.add('play');
+  });
+})();
+</script>
+</body>
+</html>
