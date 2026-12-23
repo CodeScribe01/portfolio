@@ -1,53 +1,68 @@
 <figure class="m-0">
-  <!-- main view -->
-  <div class="view-wrap relative">
-    <button
+  <!-- main view: a finger-following swipe carousel -->
+  <div class="view-wrap relative overflow-hidden rounded-2xl border border-line bg-surface">
+    <div
       #trigger
-      type="button"
-      class="view relative block w-full overflow-hidden rounded-2xl border border-line bg-surface"
+      class="gallery-track flex"
+      [class.is-dragging]="dragging()"
       [class.cursor-zoom-in]="!compact()"
       [class.cursor-default]="compact()"
-      [attr.aria-label]="compact() ? null : 'Open ' + name() + ' screenshots full size'"
+      [style.transform]="trackTransform()"
+      [attr.role]="compact() ? null : 'button'"
       [attr.tabindex]="compact() ? -1 : 0"
+      [attr.aria-label]="compact() ? null : 'Open ' + name() + ' screenshots full size'"
       (pointerdown)="onPointerDown($event)"
+      (pointermove)="onPointerMove($event)"
       (pointerup)="onPointerUp($event)"
-      (click)="open()"
+      (pointercancel)="onPointerCancel()"
+      (click)="onTrackClick()"
+      (keydown.enter)="open()"
     >
-      @if (isMissing(active())) {
-        <ng-container [ngTemplateOutlet]="placeholder" />
-      } @else {
-        <span
-          class="gallery-skeleton pointer-events-none absolute inset-0 bg-bg-alt"
-          [class.is-hidden]="isLoaded(active())"
-          aria-hidden="true"
-        ></span>
-        <img
-          [src]="current().src"
-          [alt]="current().caption"
-          loading="lazy"
-          decoding="async"
-          class="gallery-img aspect-[16/10] w-full object-cover object-top"
-          [class.is-loading]="!isLoaded(active())"
-          (load)="onLoad(active())"
-          (error)="onError(active())"
-        />
+      @for (shot of shots(); track shot.src; let i = $index) {
+        <div class="gallery-slide">
+          @if (isMissing(i)) {
+            <ng-container
+              [ngTemplateOutlet]="placeholder"
+              [ngTemplateOutletContext]="{ shot: shot }"
+            />
+          } @else {
+            <span
+              class="gallery-skeleton pointer-events-none absolute inset-0 bg-bg-alt"
+              [class.is-hidden]="isLoaded(i)"
+              aria-hidden="true"
+            ></span>
+            <img
+              [src]="shot.src"
+              [alt]="shot.caption"
+              loading="lazy"
+              decoding="async"
+              draggable="false"
+              class="gallery-img aspect-[16/10] w-full object-cover object-top"
+              [class.is-loading]="!isLoaded(i)"
+              (load)="onLoad(i)"
+              (error)="onError(i)"
+            />
+          }
+        </div>
       }
-    </button>
+    </div>
 
-    @if (canSwap()) {
+    @if (canSwap() && active() > 0) {
       <button
         type="button"
         class="gallery-nav is-left"
         aria-label="Previous screenshot"
-        (click)="step(-1)"
+        (click)="nudge(-1)"
       >
         ‹
       </button>
+    }
+    @if (canSwap() && active() < total() - 1) {
       <button
         type="button"
         class="gallery-nav is-right"
         aria-label="Next screenshot"
-        (click)="step(1)"
+        (click)="nudge(1)"
       >
         ›
       </button>
@@ -150,14 +165,17 @@
 
     <div class="relative flex min-h-0 flex-1 items-center justify-center p-4">
       @if (isMissing(active())) {
-        <div class="w-full max-w-3xl"><ng-container [ngTemplateOutlet]="placeholder" /></div>
+        <div class="w-full max-w-3xl">
+          <ng-container
+            [ngTemplateOutlet]="placeholder"
+            [ngTemplateOutletContext]="{ shot: current() }"
+          />
+        </div>
       } @else {
         <img
           [src]="current().src"
           [alt]="current().caption"
-          class="lightbox-img max-h-full max-w-full object-contain"
-          (pointerdown)="onPointerDown($event)"
-          (pointerup)="onPointerUp($event)"
+          class="max-h-full max-w-full object-contain"
           (error)="onError(active())"
         />
       }
@@ -189,14 +207,14 @@
 }
 
 <!-- placeholder used until a real file exists at the shot's path -->
-<ng-template #placeholder>
+<ng-template #placeholder let-shot="shot">
   <div class="relative">
     <svg
       viewBox="0 0 400 250"
       preserveAspectRatio="none"
       class="aspect-[16/10] w-full"
       role="img"
-      [attr.aria-label]="current().caption"
+      [attr.aria-label]="shot.caption"
     >
       <rect width="400" height="250" fill="#FFFFFF" />
       <rect width="400" height="30" fill="#f2f5fa" />
@@ -233,7 +251,7 @@
     </svg>
     <span
       class="pointer-events-none absolute bottom-2 left-2 rounded-lg border border-line bg-white px-2 py-0.5 font-mono text-[0.63rem] tracking-wide text-ink-3"
-      >public/{{ current().src }}</span
+      >public/{{ shot.src }}</span
     >
   </div>
 </ng-template>

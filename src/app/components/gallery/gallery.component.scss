@@ -2,15 +2,33 @@
   display: block;
 }
 
-.view {
-  padding: 0;
-  /* let vertical scroll through, but capture horizontal swipes ourselves */
-  touch-action: pan-y;
+.view-wrap {
   transition: border-color 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
 
   &:hover {
     border-color: #172e6e;
   }
+}
+
+/* the swipe track: slides sit side by side and translate as one.
+   The track box stays the width of .view-wrap, so a -100% step is exactly
+   one slide; the slides overflow and are clipped by the wrap. */
+.gallery-track {
+  width: 100%;
+  user-select: none;
+  /* let vertical scroll through, but capture horizontal swipes ourselves */
+  touch-action: pan-y;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  &.is-dragging {
+    /* follow the finger 1:1 — no easing while a drag is in flight */
+    transition: none;
+  }
+}
+
+.gallery-slide {
+  position: relative;
+  flex: 0 0 100%;
 }
 
 /* ---------- inline swap: arrows + dots ---------- */
@@ -64,10 +82,6 @@
     background: #172e6e;
     transform: scale(1.35);
   }
-}
-
-.lightbox-img {
-  touch-action: pan-y;
 }
 
 .thumb {
@@ -138,7 +152,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .view,
+  .view-wrap,
+  .gallery-track,
   .thumb,
   .nav-btn,
   .gallery-nav,

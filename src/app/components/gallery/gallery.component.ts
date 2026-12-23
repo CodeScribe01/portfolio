@@ -4,6 +4,7 @@ import {
   input,
   signal,
   computed,
+  effect,
   inject,
   PLATFORM_ID,
   HostListener,
@@ -53,11 +54,37 @@ export class GalleryComponent implements OnDestroy {
   /** more than one shot → show arrows, dots and allow swipe (both views) */
   protected readonly canSwap = computed(() => this.total() > 1);
 
-  // horizontal swipe / drag across the image
-  private swipeX = 0;
-  private swipeY = 0;
-  private swipeActive = false;
-  private suppressClick = false;
+  // --- finger-following swipe carousel (the inline main view) ---
+  /** live horizontal drag in px; the track follows the finger while this is set */
+  protected readonly dragOffset = signal(0);
+  /** true while a horizontal drag is in flight — kills the settle transition */
+  protected readonly dragging = signal(false);
+  /** -active * 100% of the viewport, plus whatever the finger has dragged */
+  protected readonly trackTransform = computed(
+    () => `translateX(calc(${-this.active() * 100}% + ${this.dragOffset()}px))`
+  );
+  private startX = 0;
+  private startY = 0;
+  private width = 1;
+  private pointerId = -1;
+  private axis: 'none' | 'x' | 'y' = 'none';
+  private movedX = false;
+
+  constructor() {
+    // warm the browser cache for the neighbouring shots so a swipe lands instantly
+    effect(() => {
+      const active = this.active();
+      const shots = this.shots();
+      if (!isPlatformBrowser(this.platformId)) return;
+      for (const i of [active - 1, active + 1]) {
+        const shot = shots[i];
+        if (shot) {
+          const img = new Image();
+          img.src = shot.src;
+        }
+      }
+    });
+  }
 
   protected isMissing(index: number): boolean {
     return this.failed().has(index);
@@ -84,35 +111,83 @@ export class GalleryComponent implements OnDestroy {
     this.active.set(index);
   }
 
+  /** lightbox prev/next — wraps around */
   protected step(delta: number): void {
     const count = this.total();
     if (count < 2) return;
     this.active.set((this.active() + delta + count) % count);
   }
 
+  /** inline arrows — clamped, so the carousel never slides past its ends */
+  protected nudge(delta: number): void {
+    const next = this.active() + delta;
+    if (next < 0 || next > this.total() - 1) return;
+    this.active.set(next);
+  }
+
   protected onPointerDown(event: PointerEvent): void {
-    this.swipeX = event.clientX;
-    this.swipeY = event.clientY;
-    this.swipeActive = true;
+    if (this.total() < 2) return;
+    this.startX = event.clientX;
+    this.startY = event.clientY;
+    this.width = (event.currentTarget as HTMLElement).clientWidth || 1;
+    this.pointerId = event.pointerId;
+    this.axis = 'none';
+    this.movedX = false;
+  }
+
+  protected onPointerMove(event: PointerEvent): void {
+    if (this.pointerId !== event.pointerId) return;
+    const dx = event.clientX - this.startX;
+    const dy = event.clientY - this.startY;
+    // first real movement decides whether this is a swipe or a vertical scroll
+    if (this.axis === 'none') {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      this.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+      if (this.axis === 'x') {
+        this.dragging.set(true);
+        (event.currentTarget as HTMLElement).setPointerCapture?.(event.pointerId);
+      }
+    }
+    if (this.axis !== 'x') return;
+    this.movedX = true;
+    // rubber-band when dragging past the first or last shot
+    const atStart = this.active() === 0 && dx > 0;
+    const atEnd = this.active() === this.total() - 1 && dx < 0;
+    this.dragOffset.set(atStart || atEnd ? dx * 0.35 : dx);
   }
 
   protected onPointerUp(event: PointerEvent): void {
-    if (!this.swipeActive) return;
-    this.swipeActive = false;
-    const dx = event.clientX - this.swipeX;
-    const dy = event.clientY - this.swipeY;
-    // a mostly-horizontal drag past the threshold swaps the image
-    if (this.total() > 1 && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-      this.step(dx < 0 ? 1 : -1);
-      this.suppressClick = true; // this was a swipe, not a tap — don't open the lightbox
+    if (this.pointerId !== event.pointerId) return;
+    this.pointerId = -1;
+    if (this.axis === 'x') {
+      const dx = event.clientX - this.startX;
+      // settle to the next/prev shot once the drag clears ~20% of the width
+      const threshold = Math.max(40, this.width * 0.2);
+      if (dx <= -threshold) this.nudge(1);
+      else if (dx >= threshold) this.nudge(-1);
+      this.dragOffset.set(0);
+      this.dragging.set(false);
     }
+    this.axis = 'none';
+  }
+
+  protected onPointerCancel(): void {
+    this.pointerId = -1;
+    this.axis = 'none';
+    this.dragOffset.set(0);
+    this.dragging.set(false);
+  }
+
+  /** a clean tap opens the lightbox; a drag does not */
+  protected onTrackClick(): void {
+    if (this.movedX) {
+      this.movedX = false;
+      return;
+    }
+    this.open();
   }
 
   protected open(): void {
-    if (this.suppressClick) {
-      this.suppressClick = false;
-      return;
-    }
     if (this.compact()) return;
     this.lightbox.set(true);
     this.lockScroll(true);
