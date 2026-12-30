@@ -2,7 +2,8 @@
   display: block;
 }
 
-.repo {
+.repo,
+.live-link {
   transition:
     border-color 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
     background 0.2s,
@@ -12,24 +13,33 @@
     transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 
-  &:hover {
-    border-color: #172e6e;
-    background: #e8ecfb;
-    color: #172e6e;
-  }
-
   &:hover .ar {
     transform: translateX(2px);
   }
 }
 
+.repo:hover {
+  border-color: #172e6e;
+  background: #e8ecfb;
+  color: #172e6e;
+}
+
+/* the primary call to action: a solid navy pill that deepens on hover */
+.live-link:hover {
+  border-color: #0f1f4d;
+  background: #0f1f4d;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .repo,
-  .repo .ar {
+  .repo .ar,
+  .live-link,
+  .live-link .ar {
     transition: none;
   }
 
-  .repo:hover .ar {
+  .repo:hover .ar,
+  .live-link:hover .ar {
     transform: none;
   }
 }

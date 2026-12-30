@@ -70,19 +70,44 @@
       }
     </div>
 
-    @if (project().repo) {
-      <a
-        class="repo mt-3.5 inline-flex items-center gap-2 self-start rounded-pill border border-transparent bg-bg-alt px-3.5 py-1.5 text-[0.86rem] font-semibold text-ink"
-        [href]="project().repo"
-        target="_blank"
-        rel="noopener"
-      >
-        <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
-          <path [attr.d]="githubPath" fill="currentColor" />
-        </svg>
-        View source
-        <span class="ar" aria-hidden="true">↗</span>
-      </a>
+    @if (project().live || project().repo) {
+      <div class="mt-3.5 flex flex-wrap items-center gap-2">
+        @if (project().live) {
+          <a
+            class="live-link inline-flex items-center gap-2 rounded-pill border border-navy bg-navy px-3.5 py-1.5 text-[0.86rem] font-semibold text-white"
+            [href]="project().live"
+            target="_blank"
+            rel="noopener"
+          >
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" />
+              <path
+                d="M3 12h18M12 3c2.5 2.5 3.8 5.7 3.8 9S14.5 18.5 12 21M12 3C9.5 5.5 8.2 8.7 8.2 12S9.5 18.5 12 21"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            Visit live
+            <span class="ar" aria-hidden="true">↗</span>
+          </a>
+        }
+        @if (project().repo) {
+          <a
+            class="repo inline-flex items-center gap-2 rounded-pill border border-transparent bg-bg-alt px-3.5 py-1.5 text-[0.86rem] font-semibold text-ink"
+            [href]="project().repo"
+            target="_blank"
+            rel="noopener"
+          >
+            <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+              <path [attr.d]="githubPath" fill="currentColor" />
+            </svg>
+            View source
+            <span class="ar" aria-hidden="true">↗</span>
+          </a>
+        }
+      </div>
     }
   </div>
 </article>

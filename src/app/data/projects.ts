@@ -34,6 +34,8 @@ export interface Project {
   lifecycle: LifecycleStep[];
   /** public source, where there is any — client work has none */
   repo?: string;
+  /** a deployed, working app anyone can open — client work is private, so only some have one */
+  live?: string;
   /** drop real files at public/work/<slug>/ — paths are relative so <base href> applies — the gallery falls back to a placeholder until then */
   shots: Shot[];
 }
@@ -218,8 +220,67 @@ export const PROJECTS: Project[] = [
       { label: 'Paid', done: true },
     ],
     shots: [
-      { src: 'work/MandelX/dashboard.png', caption: 'Workspace dashboard in the Warm light theme — sales, orders, receivables and stock at a glance' },
-      { src: 'work/MandelX/appearance.png', caption: 'Appearance settings: the workspace look, plus a personal theme pick that overrides it' },    ],
+      {
+        src: 'work/MandelX/dashboard.png',
+        caption:
+          'Workspace dashboard in the Warm light theme — sales, orders, receivables and stock at a glance',
+      },
+      {
+        src: 'work/MandelX/appearance.png',
+        caption:
+          'Appearance settings: the workspace look, plus a personal theme pick that overrides it',
+      },
+    ],
+  },
+  {
+    slug: 'openset',
+    name: 'OPENSET — Free Workout App',
+    context: 'Personal project',
+    period: 'Dec 2026',
+    status: 'personal',
+    featured: true,
+    summary:
+      'A free, no-login workout app: ready-made workouts, multi-week programs and monthly ' +
+      'challenges, with a weekly planner that remembers your week in the browser. Static, ' +
+      'zero-dependency, and built to load instantly — no ads, no accounts.',
+    highlights: [
+      'Ready-made workouts, multi-week programs and monthly challenges, plus guides and an exercise library with step-by-step photos — all generated from a single content.json at build time.',
+      'A Weekly Split planner (Today and My-week views), bookmarks and challenge day-ticks, all kept on-device with localStorage — no sign-up, no backend, nothing stored off the browser.',
+      'Zero runtime dependencies: a custom Node build pre-renders the static pages and ships them to GitHub Pages through a CI workflow, so the app loads instantly and costs nothing to run.',
+      'Filterable, printable and accessible — keyboard focus handling and aria states throughout, down to a mobile sheet menu that traps focus while open.',
+    ],
+    metrics: [
+      { value: '21', label: 'Ready-made workouts' },
+      { value: '6', label: 'Multi-week programs' },
+      { value: '0', label: 'Accounts or ads' },
+    ],
+    stack: ['Vanilla JS', 'HTML', 'CSS', 'Node build', 'GitHub Pages'],
+    repo: 'https://github.com/CodeScribe01/openset',
+    live: 'https://codescribe01.github.io/openset/',
+    lifecycle: [
+      { label: 'Pick', done: true },
+      { label: 'Plan week', done: true },
+      { label: 'Train', done: true },
+      { label: 'Track', done: true },
+    ],
+    shots: [
+      {
+        src: 'work/openset/workouts.jpg',
+        caption: 'A filterable library of 21 workouts — search by level, focus, equipment and time',
+      },
+      {
+        src: 'work/openset/today.jpg',
+        caption: 'Today — the next session in your weekly split, one tap to start',
+      },
+      {
+        src: 'work/openset/week.jpg',
+        caption: 'Weekly Split planner — the whole week, saved in the browser',
+      },
+      {
+        src: 'work/openset/workout.jpg',
+        caption: 'Inside a workout — warm-up, sets, reps and exercise photos',
+      },
+    ],
   },
   {
     slug: 'vendor-onboarding',
