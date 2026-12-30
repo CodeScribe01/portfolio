@@ -226,6 +226,22 @@ export const PROJECTS: Project[] = [
           'Workspace dashboard in the Warm light theme — sales, orders, receivables and stock at a glance',
       },
       {
+        src: 'work/MandelX/purchase-order.png',
+        caption: 'A purchase order — line items, GST rates and delivery warehouse',
+      },
+      {
+        src: 'work/MandelX/goods-receipt.png',
+        caption: 'A goods receipt — stock booked into the warehouse on save',
+      },
+      {
+        src: 'work/MandelX/purchase-invoice.png',
+        caption: 'A purchase invoice — GST breakdown, round-off and balance, posted to the ledger',
+      },
+      {
+        src: 'work/MandelX/supplier-payment.png',
+        caption: 'A supplier payment — allocated across the bills it settles, posted to Bank',
+      },
+      {
         src: 'work/MandelX/appearance.png',
         caption:
           'Appearance settings: the workspace look, plus a personal theme pick that overrides it',
